@@ -1,7 +1,7 @@
 {
   "name": "Gym Log",
   "short_name": "Gym Log",
-  "description": "Offline workout log for the Lower & Shoulders block: sets, rest timer, weigh-ins and check-ins.",
+  "description": "Offline workout log for German Volume Training: sets, rest timer, tempo pacer, rules and check-ins.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

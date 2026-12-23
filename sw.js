@@ -1,6 +1,6 @@
 // Gym Log service worker: the app opens from cache instantly, even with no signal.
 // Bump VERSION when index.html changes so phones pick up the new build.
-const VERSION = "gymlog-v1";
+const VERSION = "gymlog-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
