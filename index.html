@@ -1,8 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Gym Log"><meta name="theme-color" content="#F1F3F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0F1312" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gym Log</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Gym Log"><meta name="theme-color" content="#F1F3F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0F1312" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one narrow column under a sticky header; phase = competition-plate colour, numbered sessions rotate every other day. */
 :root{
@@ -213,13 +215,57 @@ table.swaps tr.grp td{font-family:var(--font-display);font-weight:600;font-size:
   .tabs button{padding:6px 11px}
   .day-btn b{font-size:1.15rem}
 }
-</style>
 
+/* GVT session logger */
+.plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid9{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.grid9 .rl{font-size:.78rem;color:var(--muted);align-self:center;padding-right:4px}
+.loadrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.loadrow .fld{flex:0 1 150px}
+.loadrow .lbl{font-size:.86rem;color:var(--muted)}
+.fld input.sug{color:var(--accent);font-style:italic}
+.why{font-size:.86rem;color:var(--muted);flex:1 1 180px}
+.why b{color:var(--ink);font-weight:600}
+.why.up b{color:var(--good)} .why.hold b{color:var(--warn)}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sb{min-height:52px;border:1.5px dashed var(--line);border-radius:10px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;min-width:0;line-height:1.1}
+.sb b{font-family:var(--font-mono);font-weight:500;font-size:1.15rem;color:var(--muted)}
+.sb span{font-size:.72rem;color:var(--muted)}
+.sb.ok{border:1.5px solid var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.sb.miss{border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--surface))}
+.sb.ok b,.sb.miss b{color:var(--ink)}
+.sb.sel{box-shadow:0 0 0 2px var(--accent)}
+.edit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--sunken);border-radius:10px;padding:8px 10px}
+.edit .step{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--surface);font-size:1.3rem;line-height:1}
+.edit .val{font-family:var(--font-mono);font-size:1.25rem;min-width:2.6em;text-align:center}
+.edit .fld{flex:0 1 110px}
+.edit .lnk{border:0;background:transparent;text-decoration:underline;color:var(--muted);font-size:.86rem;min-height:44px}
+.rest,.tempo{min-height:34px}
+.tempo{border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--font-mono);font-size:.78rem;padding:3px 9px;border-radius:999px}
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rules li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.rules li:last-child{border-bottom:0}
+.rules .mk{flex:none;width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;font-weight:600;padding:0}
+.rules button.mk{border-color:var(--ink)}
+.rules .mk.y{background:var(--good);border-color:var(--good);color:var(--surface)}
+.rules .mk.n{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.rules .t{flex:1;min-width:0;font-size:.94rem}
+.rules .t small{display:block;color:var(--muted);font-size:.84rem}
+.finish{align-self:stretch;padding:14px;font-size:1.05rem}
+.book{color:var(--muted);font-size:.86rem;margin:0}
+.t-time{white-space:nowrap}
+.timer.pace{background:var(--accent);color:var(--on-accent)}
+.old p{margin:6px 0;font-size:.9rem}
+.day-btn span{white-space:normal;text-align:center}
+.timer button{white-space:nowrap}
+.plate-txt b{overflow:visible;text-overflow:clip}
+@media (max-width:440px){.plate-btn{flex-direction:row;align-items:center;gap:6px;padding:7px 5px}.plate-btn .disc{width:26px;height:26px;font-size:.85rem}.plate-txt b{font-size:.84rem;letter-spacing:0}.t-time{font-size:1.35rem}}
+</style></head><body>
 <header class="top">
   <div class="wrap top-in">
     <div class="brand">
-      <span class="brand-name">Lower &amp; Shoulders <span class="blk">Block 2</span></span>
-      <span class="brand-sub"><span id="calLine">14 sessions · every other day</span><span id="sync" aria-live="polite"></span></span>
+      <span class="brand-name">German Volume <span class="blk" id="blk">Phase I</span></span>
+      <span class="brand-sub"><span id="calLine">54 sessions · 90 days</span><span id="sync" aria-live="polite"></span></span>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-train" data-tab="train">Train</button>
@@ -230,158 +276,223 @@ table.swaps tr.grp td{font-family:var(--font-display);font-weight:600;font-size:
 </header>
 <div class="wrap"><div class="banner" id="banner" hidden></div><div class="banner err" id="errBanner" role="alert" hidden></div></div>
 <main class="wrap" id="view"></main>
-
 <div class="timer" id="timer" hidden>
   <div class="timer-in">
-    <span class="t-label" id="tLabel">Rest</span>
+    <span class="t-label" id="tLabel" aria-live="off">Rest</span>
     <span class="t-time" id="tTime">0:00</span>
     <button type="button" id="tPlus">+15 s</button>
     <button type="button" id="tStop">Close</button>
   </div>
 </div>
-
 <script>
 (function(){
 "use strict";
-
-/* ---------- program ---------- */
-const PHASES = [
-  {p:1, name:"Re-base", plate:"green", eff:"RIR 2–3", sessions:[1,2,3,4], brief:"First pass through the rotation. Lifts carried over from Block 1 start one step heavier; new lifts start light enough to leave 3 reps in the tank."},
-  {p:2, name:"Build", plate:"yellow", eff:"RIR 2", sessions:[5,6,7,8], brief:"One more set on the main lifts, rows and lower-body work. Add load wherever the last pass reached the top of the range."},
-  {p:3, name:"Push", plate:"red", eff:"RIR 1", sessions:[9,10,11,12], brief:"Peak volume and effort. Big lifts stop 1 rep short; the last set of each isolation move can go to 0–1."},
-  {p:4, name:"Test", plate:"blue", eff:"Test · RIR 1", sessions:[13,14], brief:"Two short sessions: rep tests on all four main lifts and the neck hold, everything else light. These numbers set up Block 3."}
+/* ---------- program: German Volume Training, six 15-day blocks ----------
+   Upper days follow the book's tables. Leg day (Day 2) is custom. */
+const BLOCKS = [
+  {b:1, phase:"I", kind:"Volume", dose:"5 × 8–10", plate:"green", pct:0.60, brief:"The on-ramp. Five sets per lift, not ten, to build the work capacity that ten sets need. Pick loads you could lift about 20 times and keep them for all five sets."},
+  {b:2, phase:"I", kind:"Strength", dose:"5 × 6–8", plate:"green", pct:0.70, brief:"Fewer reps, heavier loads, a little more rest. This is what makes the weights feel lighter when the reps go back up."},
+  {b:3, phase:"II", kind:"Volume", dose:"10 × 10", plate:"yellow", pct:0.60, brief:"The real thing: 100 reps of one press and one pull, same weight throughout. The first sets should feel too easy. Only the last three should be hard."},
+  {b:4, phase:"II", kind:"Strength", dose:"10 × 6", plate:"yellow", pct:0.70, brief:"Ten sets again, but six reps and heavier loads."},
+  {b:5, phase:"III", kind:"Volume", dose:"10 × 10", plate:"red", pct:0.60, brief:"Hardest block. The ten sets are no longer paired: finish all of lift A, then all of lift B, with only 60 s between sets."},
+  {b:6, phase:"III", kind:"Strength", dose:"10 × 6", plate:"red", pct:0.70, brief:"Last block: ten straight sets of six with 90 s rest. After this, leave GVT for a different style of training."}
 ];
-const ORDER = ["LA","UA","LB","UB","LA","UA","LB","UB","LA","UA","LB","UB","TL","TU"];
-
-const NECK = [
-  {id:"neckhold", tag:"N1", ss:"N", neck:true, mode:"hold", isNew:true, name:"Weighted chin-tuck head hold", loaded:true, bw:true, lo:30, hi:60, sets:[2,3,3,2], rest:30, inc:"+1.25 kg, then build back up to 60 s", grp:"Neck & posture",
-    cue:"Lie face up on a bench with a 1.25 kg plate on a folded towel on your forehead; steady it with your fingertips without pushing down. Tuck the chin into a double chin, lift the head 2–3 cm and hold. The set ends when the chin pokes forward, the head drops or the front of the neck starts to shake. When every hold reaches 60 s, add 1.25 kg. Log the plate and the seconds.", swap:"Same hold without the plate · Seated chin tuck with your back and head against a wall"},
-  {id:"headlift", tag:"N2", ss:"N", neck:true, bw:true, isNew:true, name:"Weighted prone head lift", lo:10, hi:15, sets:[2,2,3,2], hold:2, rest:30, inc:"+1.25 kg", grp:"Neck & posture",
-    cue:"Face down, head past the end of the bench. Hold a 1.25–2.5 kg plate on the back of your head with both hands, a folded towel between. Chin tucked, raise the head until it lines up with your spine, hold, lower slowly. Go back to no plate if it pulls the chin forward.", swap:"Band chin tuck: band around the back of the head, step back and draw the head straight back"},
-  {id:"wy", tag:"N3", ss:"N", neck:true, bw:true, isNew:true, name:"Incline W-to-Y raise", lo:10, hi:15, sets:[2,2,3,2], hold:2, rest:30, inc:"+1 kg", grp:"Neck & posture",
-    cue:"Chest on a 30–45° incline bench, thumbs up. Start with the elbows bent and pulled back in a W, then press the arms out into a Y in line with your ears and hold. Shoulder blades down and back, chin tucked. Start with no weight.", swap:"Cable Y-raise · Wall slide with lift-off"}
-];
-const NECK_TL = [Object.assign({}, NECK[0], {sets:[0,0,0,1], test:true, loaded:false, name:"Chin-tuck head hold, no plate"}), NECK[1], NECK[2]];
-const GROUPS = {
-  N:{neck:true, title:"Neck & posture · every session", text:"Circuit on one bench: N1, N2, N3 back to back, rest 30 s, repeat. Block 2 adds load: plates on N1 and N2, and a W-to-Y on N3."}
+const DAYS = ["A","L","T"];
+const DAY = {
+  A:{title:"Arms & chest", tab:"Arms", gap:1, focus:"Close-grip pressing and curls. This is the book's arm day, and it is also where your chest work comes from."},
+  L:{title:"Whole leg day", tab:"Legs", gap:2, focus:"Not from the book: squat, hinge, single-leg, leg curl, inner or outer hip and calves, with new exercises every block."},
+  T:{title:"Torso", tab:"Torso", gap:2, focus:"Overhead pressing paired with chin-up and row patterns."}
 };
+/* Percent of 1-rep max by max reps, from the book's Table 1; 21+ extended by hand */
+const PCT = [0,1,.943,.906,.881,.856,.831,.807,.786,.765,.744,.723,.703,.688,.675,.662,.65,.638,.627,.616,.606,.597,.588,.58];
 
+/* ref: [source exercise id, factor] used only to estimate a first load. up: the rep starts with the lift. ph: per hand. */
 const E = {
-  /* Lower A */
-  fsquat:{name:"Front squat", isNew:true, lo:6, hi:8, rest:180, main:true, cmp:true, inc:"+2.5 kg", grp:"Quads", start:{from:"squat", f:0.75, label:"back squat"},
-    cue:"Bar on the front of the shoulders, elbows high, clean grip or arms crossed. Sit straight down with an upright torso. Holding the bar there makes your upper back work hard, which also helps your posture. Chin neutral, eyes ahead.", swap:"Goblet squat · Safety-bar squat · Back squat if the rack position hurts your wrists"},
-  hack:{name:"Hack squat", isNew:true, lo:8, hi:10, rest:120, cmp:true, inc:"+10 kg", grp:"Quads",
-    cue:"Feet mid-platform, shoulder width. Go deep with your lower back flat on the pad and push through the whole foot.", swap:"Pendulum squat · Smith-machine squat · Leg press if there's no hack squat"},
-  lunge:{name:"Dumbbell walking lunge", isNew:true, lo:10, hi:12, side:true, rest:90, cmp:true, inc:"next dumbbell up", grp:"Quads", start:{from:"bss", f:1, step:0.5, note:"per hand", label:"split squat"},
-    cue:"Long steps, back knee lightly touches the floor, torso tall, shoulders back. Push through the front heel.", swap:"Reverse lunge · Smith-machine split squat"},
-  lycurl:{name:"Lying leg curl", isNew:true, lo:10, hi:12, rest:45, inc:"+1 pin", grp:"Glutes & hamstrings",
-    cue:"Hips pressed into the pad, toes pointed down. Curl hard, lower in 3 s.", swap:"Seated leg curl · Stability-ball leg curl"},
-  abwheel:{name:"Ab-wheel rollout", isNew:true, lo:8, hi:12, bw:true, rest:60, inc:"roll out further, then from the feet", grp:"Core",
-    cue:"From the knees, ribs down and glutes squeezed. Roll out only as far as your lower back stays flat, then pull back with the abs.", swap:"Dead bug · Body-saw plank"},
-  latSeat:{name:"Seated dumbbell lateral raise", isNew:true, lo:10, hi:15, rest:45, inc:"next dumbbell up", grp:"Side delts", start:{from:"latA", f:1, step:0.5, note:"per hand", label:"lateral raise"},
-    cue:"Sitting takes the swing out, so the side delts do all the work. Lead with the elbows to shoulder height, lower in 2 s.", swap:"Machine lateral raise · Cable lateral raise"},
-  lpcalf:{name:"Leg-press calf raise", isNew:true, lo:12, hi:15, rest:45, inc:"+10 kg", grp:"Calves",
-    cue:"Balls of the feet on the bottom edge of the platform, knees straight but not locked. Full stretch, 1 s pause, full squeeze.", swap:"Standing calf raise · Smith-machine calf raise"},
-  /* Upper A */
-  zpress:{name:"Barbell Z-press", isNew:true, lo:6, hi:8, rest:150, main:true, cmp:true, inc:"+1–2.5 kg", grp:"Front delts (pressing)", start:{from:"ohp", f:0.8, label:"overhead press"},
-    cue:"Sit on the floor with legs straight and no backrest, bar from a low rack. You can't lean back, so it forces the tall, stacked posture you're building. Ribs down; move the head back as the bar passes, then forward under it.", swap:"Seated dumbbell press without back support · Standing overhead press if your hamstrings won't let you sit tall"},
-  pullup:{name:"Pull-up", isNew:true, lo:6, hi:10, bw:true, signed:true, rest:120, cmp:true, inc:"+2.5 kg, or 5 kg less assistance", grp:"Back",
-    cue:"Overhand grip, shoulder width. Start from a dead hang and pull until your chin clears the bar, chest toward it. On the assisted machine, log the assistance as a negative number (−20).", swap:"Lat pulldown · Assisted pull-up machine"},
-  inclsmith:{name:"Incline Smith press, 30°", isNew:true, lo:8, hi:10, rest:120, cmp:true, inc:"+2.5 kg", grp:"Chest",
-    cue:"Bench at 30°, bar touching the upper chest. Shoulder blades pinned, head stays on the bench. Lower in 2 s.", swap:"Incline barbell press · Incline dumbbell press"},
-  cablerow:{name:"Wide-grip cable row", isNew:true, lo:10, hi:12, rest:45, cmp:true, inc:"+1 pin", grp:"Back",
-    cue:"Wide bar or rope. Pull to the lower chest with the elbows out at about 60° and squeeze the shoulder blades together for 1 s. Sit tall; the head doesn't drift forward on the way back.", swap:"Seal row · Chest-supported dumbbell row with elbows out"},
-  latSide:{name:"Side-lying incline lateral raise", isNew:true, lo:12, hi:20, side:true, rest:60, inc:"+1 kg", grp:"Side delts",
-    cue:"Lie on your side on a 45° incline bench, one dumbbell. Raise from across the body to just above horizontal. It loads the bottom of the lift, where standing raises go slack.", swap:"Cable lateral raise · Machine lateral raise"},
-  inclfly:{name:"Incline dumbbell fly", isNew:true, lo:10, hi:12, rest:30, inc:"next dumbbell up", grp:"Chest",
-    cue:"Bench at 30°, slight bend in the elbows. Lower wide into a deep stretch across the upper chest, then bring the dumbbells up and together without clanking them.", swap:"Low-to-high cable fly · Pec deck"},
-  rdcable:{name:"Cable rear-delt fly", isNew:true, lo:15, hi:20, rest:60, inc:"+1 pin", grp:"Rear delts",
-    cue:"Cables at shoulder height, crossed: right hand holds the left cable. Arms long, sweep out and back to a T.", swap:"Reverse pec deck · Band pull-apart"},
-  /* Lower B */
-  cdl:{name:"Conventional deadlift", isNew:true, lo:4, hi:6, rest:180, main:true, cmp:true, inc:"+5 kg", grp:"Glutes & hamstrings", start:{from:"tbdl", f:0.9, label:"trap-bar deadlift"},
-    cue:"Bar over mid-foot, shins touching it, hips higher than the knees. Pull the slack out of the bar, then push the floor away. Chin tucked, eyes on the floor ahead. Reset each rep.", swap:"Sumo deadlift · Trap-bar deadlift if your lower back rounds"},
-  smithht:{name:"Smith-machine hip thrust", isNew:true, lo:8, hi:12, rest:120, cmp:true, inc:"+5–10 kg", grp:"Glutes & hamstrings", start:{from:"hipthrust", f:1, label:"hip thrust"},
-    cue:"Upper back on the bench, padded bar over the hips. Chin tucked, ribs down, drive to full lockout and hold 1 s.", swap:"Barbell hip thrust · Hip-thrust machine"},
-  stepup:{name:"Dumbbell step-up", isNew:true, lo:8, hi:10, side:true, rest:90, cmp:true, inc:"next dumbbell up", grp:"Quads",
-    cue:"Knee-height box. Drive through the heel of the top foot; the back leg just hangs. Lower slowly.", swap:"Front-foot-elevated split squat · Bulgarian split squat"},
-  nordic:{name:"Nordic curl, lowering only", isNew:true, lo:4, hi:6, bw:true, rest:60, inc:"lower slower, then add a rep", grp:"Glutes & hamstrings",
-    cue:"Kneel with your heels anchored under a pad or a partner. Keep the hips straight and lower your body as slowly as you can, catch yourself with your hands, push back up. Aim for 3–5 s on the way down.", swap:"Lying leg curl · Glute-ham raise"},
-  ccrunch:{name:"Cable crunch", isNew:true, lo:12, hi:15, rest:60, inc:"+1 pin", grp:"Core",
-    cue:"Kneel facing the stack, rope beside your ears. Curl the ribs toward the hips; the hips stay still.", swap:"Hanging leg raise · Decline crunch"},
-  latM:{name:"Machine lateral raise", isNew:true, lo:12, hi:20, rest:60, inc:"+1 pin", grp:"Side delts",
-    cue:"Pads on the outside of the elbows. Raise to shoulder height, pause 1 s, lower in 2 s.", swap:"Cable lateral raise · Dumbbell lateral raise"},
-  slcalf:{name:"Single-leg calf raise", isNew:true, lo:10, hi:15, side:true, rest:45, inc:"+2.5 kg", grp:"Calves",
-    cue:"On a step, a dumbbell in the hand on the working side, other hand on a support. Full stretch, 1 s pause, full squeeze.", swap:"Seated calf raise · Smith-machine calf raise"},
-  /* Upper B */
-  bench:{name:"Barbell bench press", isNew:true, lo:5, hi:7, rest:150, main:true, cmp:true, inc:"+2.5 kg", grp:"Chest",
-    cue:"Shoulder blades pinned back and down, slight arch, feet planted. Lower to the lower chest in 2 s, touch, press. Head stays on the bench; don't lift the chin to watch the bar.", swap:"Dumbbell bench press · Machine chest press"},
-  sealrow:{name:"Seal row", isNew:true, lo:8, hi:12, rest:90, cmp:true, inc:"+2.5 kg", grp:"Back", start:{from:"csrow", f:1, step:0.5, note:"per hand with dumbbells", label:"chest-supported row"},
-    cue:"Lie face down on a high flat bench, barbell or dumbbells underneath. Row to the lower chest; with no way to cheat, the upper back does all the work. Squeeze 1 s. Neck long, eyes down.", swap:"Chest-supported T-bar row · Chest-supported dumbbell row"},
-  deficitpu:{name:"Deficit push-up", isNew:true, lo:10, hi:15, bw:true, rest:45, inc:"+5 kg plate on the back or a vest", grp:"Chest",
-    cue:"Hands on two plates or push-up handles so the chest drops below hand level. Body in one straight line, shoulder blades free to move. Chin tucked; don't reach with the head.", swap:"Flat dumbbell press · Machine chest press"},
-  rearraise:{name:"Incline rear-delt raise", isNew:true, lo:15, hi:20, rest:60, inc:"+1 kg", grp:"Rear delts",
-    cue:"Chest on a 30–45° incline bench, light dumbbells, thumbs down. Raise the arms out to the sides to shoulder height with a slight bend.", swap:"Face pull · Reverse pec deck"},
-  xover:{name:"High-to-low cable crossover", isNew:true, lo:12, hi:15, rest:30, inc:"+1 pin", grp:"Chest",
-    cue:"Pulleys high. Step forward, sweep the hands down and together in front of the hips, squeeze 1 s.", swap:"Pec deck · Dumbbell fly"},
-  luraise:{name:"Lu raise", isNew:true, lo:10, hi:15, rest:60, inc:"+1 kg", grp:"Side delts",
-    cue:"Very light dumbbells or plates, thumbs up. Raise straight-armed out to the sides and keep going overhead, then lower slowly. Harder than it looks; start at about half your lateral-raise weight.", swap:"Cable lateral raise · Machine lateral raise"},
-  farmer:{name:"Farmer carry", isNew:true, lo:30, hi:40, unit2:"m", rest:90, inc:"+2–4 kg per hand", grp:"Core",
-    cue:"Heavy dumbbells, one per hand. Walk tall: shoulder blades down, chin tucked, eyes on the horizon. It trains the posture you want while under load. Log kg per hand and metres.", swap:"Trap-bar carry · Suitcase hold, 30–40 s per side"},
-  /* Test lifts: the Block 1 versions, tested in sessions 13–14 */
-  squat:{name:"Back squat", lo:5, hi:5, rest:240, main:true, cmp:true, inc:"", grp:"Quads",
-    cue:"The Block 1 squat. Front squats carry over well; use the ramp sets to get used to the bar on your back again. Eyes on the floor 2–3 m ahead.", swap:"No swap on test day. Skip the test if it doesn't feel right."},
-  tbdl:{name:"Trap-bar deadlift", lo:5, hi:5, rest:240, main:true, cmp:true, inc:"", grp:"Glutes & hamstrings",
-    cue:"The Block 1 deadlift, tested after the squat. Push the floor away, chin tucked, reset each rep.", swap:"No swap on test day. Skip the test if your lower back is tired from the squat."},
-  ohp:{name:"Standing overhead press", lo:5, hi:5, rest:240, main:true, cmp:true, inc:"", grp:"Front delts (pressing)",
-    cue:"The Block 1 press. Glutes squeezed, ribs down, head back to clear the bar and through at the top.", swap:"No swap on test day."}
+  /* chest & triceps */
+  incCGB:{name:"Incline close-grip bench press, 45°", grp:"Chest & triceps", ref:[["bench",.75],["incline",1.75]],
+    cue:"Barbell, hands just inside shoulder width. Lower to the upper chest for a full 4 s, elbows at about 45°. Head stays on the bench.", swap:"Close-grip dumbbells on the same incline · Smith machine only if your shoulders complain"},
+  cgb:{name:"Close-grip bench press", grp:"Chest & triceps", ref:[["bench",.9],["incCGB",1.15],["incline",2]],
+    cue:"Hands about 35 cm apart, just inside shoulder width; any narrower only strains the wrists. Lower to the lower chest, elbows tucked, press without bouncing. Brace your heels into the floor.", swap:"Close-grip dumbbell press, palms facing"},
+  dips:{name:"V-bar dips", grp:"Chest & triceps", signed:true,
+    cue:"Stay upright so the triceps do the work. Go down only as far as your shoulders stay comfortable. Blank load means bodyweight, +5 a plate, −30 assistance on the machine. Pick an assistance you can keep for every set.", swap:"Assisted dip machine (log it as minus) · Close-grip bench press"},
+  cgbDecl:{name:"Decline close-grip bench press, 30°", grp:"Chest & triceps", ref:[["cgb",1.05],["bench",.95],["incline",2]],
+    cue:"Ankles locked in, hands just inside shoulder width, bar to the lower chest. Use a spotter or safety arms: you can't roll the bar off on a decline.", swap:"Flat close-grip bench press"},
+  cgbDecl45:{name:"Decline close-grip bench press, 45°", grp:"Chest & triceps", ref:[["cgbDecl",1],["cgb",1.05],["bench",.95],["incline",2]],
+    cue:"Steepest decline you have. Ten straight sets with 60 s rest, so set the safety arms and start light.", swap:"30° decline · Flat close-grip bench press"},
+  decTri:{name:"Decline dumbbell triceps extension", grp:"Chest & triceps", ph:true,
+    cue:"Palms facing each other. Only the elbows move; lower until the forearms meet the biceps, pause 1 s.", swap:"Flat dumbbell triceps extension"},
+  halfPress:{name:"Seated half press in the rack", grp:"Shoulders", up:true, ref:[["ohp",1.1],["zpress",1.25]],
+    cue:"Safety pins just below forehead height. Press from the pins to lockout, lower to the pins under control. Top half only.", swap:"Seated dumbbell press, top half"},
+  frenchRope:{name:"Overhead rope extension", grp:"Chest & triceps",
+    cue:"Low pulley, back to the stack, rope overhead. Upper arms still, deep stretch behind the head, ribs down.", swap:"Seated dumbbell overhead extension"},
+  triEZ:{name:"Lying EZ-bar triceps extension", grp:"Chest & triceps",
+    cue:"Elbows still and pointing up, bar to the hairline. Head fully supported on the bench.", swap:"Lying dumbbell extension"},
+  /* biceps & forearms */
+  scottPron:{name:"Scott curl, overhand barbell", grp:"Biceps & forearms", up:true,
+    cue:"Preacher bench, palms down, triceps glued to the pad. Expect a light weight; the forearms give out first.", swap:"Overhand EZ-bar curl on the preacher bench"},
+  scottEZ:{name:"Scott curl, EZ bar", grp:"Biceps & forearms", up:true, ref:[["scottBB",1],["bbCurl",.8]],
+    cue:"Preacher bench, close underhand grip. Lower for the full 4 s almost to straight, without dropping into the bottom.", swap:"Barbell or dumbbell Scott curl"},
+  incNeutCurl:{name:"Incline hammer curl, 45°", grp:"Biceps & forearms", up:true, ph:true,
+    cue:"Lie back on a 45° bench, palms facing each other, upper arms hanging still.", swap:"Standing hammer curl"},
+  bbCurl:{name:"Standing barbell curl", grp:"Biceps & forearms", up:true, ref:[["scottEZ",1.2]],
+    cue:"Shoulder-width underhand grip, elbows at your sides. No swing from the back; if you need it, the bar is too heavy.", swap:"EZ-bar curl"},
+  scottBB:{name:"Scott curl, close-grip barbell", grp:"Biceps & forearms", up:true, ref:[["scottEZ",1],["bbCurl",.8]],
+    cue:"Preacher bench, underhand, hands slightly inside shoulder width. Ten sets here will make you sore even if you curl often, so start light.", swap:"EZ bar if your wrists object"},
+  hammerInc:{name:"Incline hammer curl, 30°", grp:"Biceps & forearms", up:true, ph:true, ref:[["incNeutCurl",.95]],
+    cue:"Flatter bench than before, so a longer stretch. Palms facing each other, squeeze 1 s at the top.", swap:"45° incline hammer curl"},
+  zottman:{name:"Zottman curl on the Scott bench", grp:"Biceps & forearms", up:true, ph:true, ref:[["incNeutCurl",.7]],
+    cue:"Curl up with palms up, turn them down at the top, lower palms down. The lowering is the hard part.", swap:"Seated Zottman curl"},
+  scottDB:{name:"Scott curl, dumbbells", grp:"Biceps & forearms", up:true, ph:true, ref:[["scottBB",.42],["scottEZ",.42]],
+    cue:"Both arms together on the preacher bench, palms up, elbows slightly inside shoulder width.", swap:"EZ-bar Scott curl"},
+  bbCurlSeat:{name:"Seated barbell curl", grp:"Biceps & forearms", up:true, ref:[["bbCurl",.95]],
+    cue:"Sitting removes the hip swing. Squeeze 1 s at the top.", swap:"Seated dumbbell curl"},
+  hammerStand:{name:"Standing hammer curl", grp:"Biceps & forearms", up:true, ph:true, ref:[["hammerInc",1.1],["incNeutCurl",1.1]],
+    cue:"Palms facing each other all the way, upper arms vertical, no lean back.", swap:"Rope hammer curl"},
+  /* shoulders */
+  thickPress:{name:"Standing thick-bar press", grp:"Shoulders", up:true, ref:[["ohp",.9],["zpress",1.05]],
+    cue:"Standing overhead press with a thick bar or clip-on fat grips. Glutes tight, ribs down, head back to clear the bar and through at the top.", swap:"Normal barbell if there is no thick bar"},
+  dbPressPro:{name:"Seated dumbbell press, palms forward", grp:"Shoulders", up:true, ph:true, ref:[["ohp",.4],["zpress",.46]],
+    cue:"Back support on. Lower to ear height for 4 s, press up and slightly in.", swap:"Palms facing if your shoulders pinch"},
+  ohp:{name:"Standing barbell press", grp:"Shoulders", up:true, ref:[["zpress",1.17]],
+    cue:"Grip slightly wider than the shoulders. Glutes squeezed, lean back only enough to clear the chin, then head through.", swap:"Seated dumbbell press"},
+  dbPressNeu:{name:"Seated dumbbell press, palms facing", grp:"Shoulders", up:true, ph:true, ref:[["dbPressPro",1.02],["ohp",.4],["zpress",.46]],
+    cue:"The shoulder-friendliest press in the plan. Elbows slightly in front of the body.", swap:"Palms forward"},
+  seatPress:{name:"Seated barbell press, to the front", grp:"Shoulders", up:true, book:"behind-the-neck press", ref:[["ohp",.95],["zpress",1.1]],
+    cue:"Bar to the collarbones, back supported. The book uses a behind-the-neck press here; I moved the bar to the front because pressing behind the head pushes it forward, the exact posture you are correcting.", swap:"Behind-the-neck press, as in the book, only if you reach it with no pain and no head poke · Seated dumbbell press"},
+  latSeat:{name:"Seated dumbbell lateral raise", grp:"Shoulders", up:true, ph:true,
+    cue:"Sit on the end of a bench. Lead with the elbows to shoulder height, lower for 3 s.", swap:"Cable lateral raise"},
+  thickSeat:{name:"Seated thick-bar press", grp:"Shoulders", up:true, ref:[["thickPress",1],["ohp",.9],["zpress",1.05]],
+    cue:"Seated, thick bar or fat grips. Ten straight sets at 60 s rest: start lighter than feels sensible.", swap:"Normal barbell"},
+  latEcc:{name:"Lateral raise, bent up, long down", grp:"Shoulders", up:true, ph:true, ref:[["latSeat",1]],
+    cue:"Bend the elbows a little more to raise, then straighten slightly so the lowering is harder.", swap:"Seated lateral raise"},
+  dbInc30:{name:"Incline dumbbell press, 30°", grp:"Chest & triceps", ph:true, ref:[["incline",.95],["bench",.4]],
+    cue:"Deep stretch at the bottom, press up and together.", swap:"Incline barbell press"},
+  dbDecl30:{name:"Decline dumbbell press, 30°", grp:"Chest & triceps", ph:true, ref:[["dbInc30",1.1],["incline",1.05],["bench",.44]],
+    cue:"Ankles locked in, elbows slightly tucked, no bounce.", swap:"Flat dumbbell press"},
+  /* back */
+  chinClose:{name:"Chin-up, close underhand grip", pd:true, grp:"Back", up:true, ref:[["pulldown",.95]],
+    cue:"Hands about 20 cm apart, palms toward you. Chest up to the bar, 4 s back to straight arms.", swap:"Real chin-ups once you can do every set with no help"},
+  chinMed:{name:"Chin-up, shoulder-width underhand", pd:true, grp:"Back", up:true, ref:[["pulldown",1],["chinClose",1.05]],
+    cue:"Palms toward you, shoulder width. Think of driving the elbows down and back.", swap:"Real chin-ups once you can do every set with no help"},
+  chinNeu:{name:"Chin-up, close neutral grip", pd:true, grp:"Back", up:true, ref:[["chinClose",1.05],["pulldown",1]],
+    cue:"V-handle, palms facing each other. The easiest grip on the shoulders.", swap:"Real chin-ups once you can do every set with no help"},
+  pullWide:{name:"Pull-up, wide overhand grip", pd:true, grp:"Back", up:true, ref:[["pulldown",.9],["chinMed",.9]],
+    cue:"Hands wider than the shoulders, palms away. Bar to the upper chest, never behind the neck.", swap:"Real pull-ups once you can do every set with no help"},
+  chinLean:{name:"Lean-away chin-up, neutral grip", pd:true, grp:"Back", up:true, ref:[["chinNeu",.9],["chinMed",.85],["pulldown",.85]],
+    cue:"Pull up, then push your body away from the handles and lower slowly. On the pulldown, lean back about 30° and pull to the chest. Very good for rounded shoulders.", swap:"Real lean-away chin-ups once you can do every set with no help"},
+  rowMed:{name:"Seated cable row, medium neutral grip", grp:"Back", up:true, ref:[["cablerow",1.1]],
+    cue:"Handle to the stomach, shoulder blades together, torso still. Keep your head in line with your body.", swap:"Chest-supported row"},
+  rowWide:{name:"Seated cable row, wide grip", grp:"Back", up:true, ref:[["cablerow",1],["rowMed",.9]],
+    cue:"Lift the chest to meet the bar and squeeze the shoulder blades. Chin tucked, don't let the head poke forward.", swap:"Seal row"},
+  rowFace:{name:"Rope row to the forehead", grp:"Back", up:true, ref:[["facepull",1]],
+    cue:"Seated at a low pulley, elbows high and out, rope to the forehead, squeeze 2 s. Your best posture exercise on this day.", swap:"Face pull"},
+  rowDB:{name:"One-arm dumbbell row, palm in", grp:"Back", up:true, ph:true, side:true, ref:[["csrow",1.15],["sealrow",1.15]],
+    cue:"Hand and knee on the bench, back flat. Row to the hip, no twist.", swap:"One-arm cable row"},
+  rowDBout:{name:"One-arm dumbbell row, elbow out", grp:"Back", up:true, ph:true, side:true, ref:[["csrow",.9],["sealrow",.9],["rowDB",.8]],
+    cue:"Same support, palm facing back, elbow out at about 60°. Row to the chest and squeeze 1 s: upper back and rear delts.", swap:"Wide-grip cable row"},
+  /* legs: custom day. Ids match the old log, so history carries over */
+  squat:{name:"Back squat", grp:"Quads", ref:[["fsquat",1.15]],
+    cue:"Sit between the hips, thighs to parallel or below, no bounce. Eyes a few metres ahead on the floor.", swap:"Safety-bar squat · Hack squat"},
+  fsquat:{name:"Front squat", grp:"Quads", ref:[["squat",.82]],
+    cue:"Elbows high, torso upright. Easier on the lower back the day before Torso.", swap:"Goblet squat · Safety-bar squat"},
+  hack:{name:"Hack squat", grp:"Quads",
+    cue:"Feet mid-platform, deep, lower back flat on the pad.", swap:"Pendulum squat · Leg press"},
+  legpress:{name:"Leg press", grp:"Quads",
+    cue:"Feet a little high for more glute. Stop before the hips roll off the pad.", swap:"Hack squat"},
+  legext:{name:"Leg extension", grp:"Quads", up:true,
+    cue:"Full lockout, 1 s squeeze, slow down.", swap:"Sissy squat holding a post"},
+  rdl:{name:"Romanian deadlift", grp:"Glutes & hamstrings",
+    cue:"Push the hips back, bar close to the legs, stop when the back wants to round.", swap:"Dumbbell Romanian deadlift"},
+  tbdl:{name:"Trap-bar deadlift", grp:"Glutes & hamstrings", up:true, ref:[["cdl",1.1]],
+    cue:"Push the floor away, chin tucked, reset every rep.", swap:"Conventional deadlift"},
+  hipthrust:{name:"Barbell hip thrust", grp:"Glutes & hamstrings", up:true, ref:[["smithht",1]],
+    cue:"Chin tucked, ribs down, full lockout, hold 1 s.", swap:"Hip-thrust machine"},
+  smithht:{name:"Smith-machine hip thrust", grp:"Glutes & hamstrings", up:true, ref:[["hipthrust",1]],
+    cue:"Same as the barbell version, without the balance.", swap:"Barbell hip thrust"},
+  bss:{name:"Bulgarian split squat", grp:"Quads", ph:true, side:true, ref:[["lunge",.9]],
+    cue:"Back foot on a bench, front heel down, slight forward lean.", swap:"Split squat with both feet on the floor"},
+  lunge:{name:"Dumbbell walking lunge", grp:"Quads", ph:true, side:true, ref:[["bss",1.1]],
+    cue:"Long steps, back knee kisses the floor, torso tall.", swap:"Reverse lunge"},
+  stepup:{name:"Dumbbell step-up", grp:"Quads", ph:true, side:true, ref:[["lunge",.8]],
+    cue:"Box at knee height. The top leg does everything; the back foot just hangs.", swap:"Bulgarian split squat"},
+  ffess:{name:"Front-foot-elevated split squat", grp:"Quads", ph:true, side:true, ref:[["bss",1],["lunge",.9]],
+    cue:"Front foot on a 10 cm plate, sink straight down for a long hip stretch.", swap:"Bulgarian split squat"},
+  revlunge:{name:"Dumbbell reverse lunge", grp:"Quads", ph:true, side:true, ref:[["lunge",1]],
+    cue:"Step back, not forward: kinder to the knees. Drive up through the front heel.", swap:"Walking lunge"},
+  legcurl:{name:"Seated leg curl", grp:"Glutes & hamstrings", up:true, ref:[["lycurl",1.05]],
+    cue:"Thigh pad tight, curl hard, 3 s back.", swap:"Lying leg curl"},
+  lycurl:{name:"Lying leg curl", grp:"Glutes & hamstrings", up:true, ref:[["legcurl",.92]],
+    cue:"Hips pressed down, toes pointed, 3 s down.", swap:"Seated leg curl"},
+  nordic:{name:"Nordic curl, lowering only", grp:"Glutes & hamstrings", signed:true,
+    cue:"Heels anchored, hips straight, lower as slowly as you can, catch with the hands, push back up.", swap:"Lying leg curl"},
+  pullthru:{name:"Cable pull-through", grp:"Glutes & hamstrings", up:true,
+    cue:"Back to the low pulley, rope between the legs. Hinge, then snap the hips through and squeeze.", swap:"Kettlebell swing"},
+  backext:{name:"45° back extension", grp:"Glutes & hamstrings", up:true, signed:true,
+    cue:"Round the upper back slightly and drive with the glutes. Hold a plate when bodyweight gets easy.", swap:"Reverse hyper"},
+  adduct:{name:"Hip adduction machine", grp:"Inner & outer hip", up:true,
+    cue:"Start wide, squeeze the knees together 1 s, open slowly.", swap:"Cable adduction · Copenhagen plank"},
+  abduct:{name:"Hip abduction machine", grp:"Inner & outer hip", up:true,
+    cue:"Lean slightly forward, push the knees out, 1 s hold.", swap:"Band side walks"},
+  calfA:{name:"Standing calf raise", grp:"Calves", up:true,
+    cue:"Full stretch, 1 s pause at the bottom, full squeeze.", swap:"Leg-press calf raise"},
+  calfC:{name:"Seated calf raise", grp:"Calves", up:true,
+    cue:"Bent knees shift the work to the deeper calf muscle. Pause at the bottom.", swap:"Standing calf raise"},
+  lpcalf:{name:"Leg-press calf raise", grp:"Calves", up:true,
+    cue:"Balls of the feet on the edge, knees straight but not locked.", swap:"Standing calf raise"},
+  slcalf:{name:"Single-leg calf raise", grp:"Calves", up:true, ph:true, side:true,
+    cue:"On a step, dumbbell on the working side, other hand on a support.", swap:"Standing calf raise"},
+  /* neck: last, as the book asks of corrective work */
+  neckhold:{name:"Chin-tuck head hold", grp:"Neck & posture", hold:true, signed:true, neck:true,
+    cue:"Face up on a bench. Double chin, head 2–3 cm up, hold. A 1.25 kg plate on a towel once every hold reaches 60 s. Stop when the chin pokes forward.", swap:"Seated chin tuck against a wall"},
+  headlift:{name:"Prone head lift", grp:"Neck & posture", neck:true, up:true, signed:true,
+    cue:"Face down, head past the bench, 1.25–2.5 kg plate on the back of the head if it feels easy. Chin tucked, hold 2 s.", swap:"Band chin tuck"},
+  wy:{name:"Incline W-to-Y raise", grp:"Neck & posture", neck:true, up:true, signed:true,
+    cue:"Chest on an incline bench, thumbs up, W then Y, hold 2 s. Shoulder blades down.", swap:"Wall slide with lift-off"}
 };
-const X = (id, tag, sets, extra) => Object.assign({id:id}, E[id], {tag:tag, sets:sets}, extra || {});
+Object.keys(E).forEach(k => { E[k].step = E[k].ph ? 1 : 2.5; });
 
-const TYPES = {
-  LA:{title:"Lower A", tab:"Squat", focus:"Front squat & quads, plus side delts and calves", mins:"55–65 min", ex:[...NECK,
-    X("fsquat","1",[3,4,4,0]), X("hack","2",[3,3,4,0]), X("lunge","3",[3,3,3,0]),
-    X("lycurl","4a",[3,3,3,0],{ss:"4"}), X("abwheel","4b",[2,3,3,0],{ss:"4"}),
-    X("latSeat","5a",[3,3,4,0],{ss:"5"}), X("lpcalf","5b",[3,3,3,0],{ss:"5"})]},
-  UA:{title:"Upper A", tab:"Shoulders", focus:"Z-press and pull-ups, plus upper chest", mins:"55–65 min", ex:[...NECK,
-    X("zpress","1",[3,4,4,0]), X("pullup","2",[3,3,4,0]), X("inclsmith","3",[3,3,3,0]),
-    X("cablerow","4a",[3,3,3,0],{ss:"4"}), X("latSide","4b",[3,4,4,0],{ss:"4"}),
-    X("inclfly","5a",[2,3,3,0],{ss:"5"}), X("rdcable","5b",[2,3,3,0],{ss:"5"})]},
-  LB:{title:"Lower B", tab:"Hinge", focus:"Deadlift & glutes, plus hamstrings and side delts", mins:"55–65 min", ex:[...NECK,
-    X("cdl","1",[3,4,4,0]), X("smithht","2",[3,4,4,0]), X("stepup","3",[3,3,4,0]),
-    X("nordic","4a",[2,3,3,0],{ss:"4"}), X("ccrunch","4b",[2,2,3,0],{ss:"4"}),
-    X("latM","5a",[3,3,4,0],{ss:"5"}), X("slcalf","5b",[2,3,3,0],{ss:"5"})]},
-  UB:{title:"Upper B", tab:"Chest", focus:"Bench press first, then rows to balance it", mins:"50–60 min", ex:[...NECK,
-    X("bench","1",[3,4,4,0]), X("sealrow","2",[3,4,4,0]),
-    X("deficitpu","3a",[2,3,3,0],{ss:"3"}), X("rearraise","3b",[3,3,3,0],{ss:"3"}),
-    X("xover","4a",[2,2,3,0],{ss:"4"}), X("luraise","4b",[3,3,4,0],{ss:"4"}),
-    X("farmer","5",[2,3,3,0])]},
-  TL:{title:"Test · Lower", tab:"Test L", focus:"Back squat and trap-bar deadlift tests, plus the neck hold", mins:"45–50 min", ex:[...NECK_TL,
-    X("squat","1",[0,0,0,3],{test:true}), X("tbdl","2",[0,0,0,3],{test:true}), X("smithht","3",[0,0,0,2]),
-    X("latSeat","4a",[0,0,0,2],{ss:"4"}), X("lpcalf","4b",[0,0,0,2],{ss:"4"})]},
-  TU:{title:"Test · Upper", tab:"Test U", focus:"Standing press and bench press tests", mins:"45–50 min", ex:[...NECK,
-    X("ohp","1",[0,0,0,3],{test:true}), X("bench","2",[0,0,0,3],{test:true}),
-    X("pullup","3a",[0,0,0,2],{ss:"3"}), X("rdcable","3b",[0,0,0,2],{ss:"3"}),
-    X("sealrow","4a",[0,0,0,2],{ss:"4"}), X("latSide","4b",[0,0,0,2],{ss:"4"})]}
+/* slot: id, tag, sets, low, high, tempo, rest. Tag letter groups lifts; same letter + number = alternate. */
+const S = (id, tag, sets, lo, hi, tempo, rest) => Object.assign({id:id}, E[id], {tag:tag, sets:sets, lo:lo, hi:hi, tempo:tempo, rest:rest, main:(tag[0] === "A" || tag[0] === "B") && sets >= 5});
+const RX = {
+  A:[
+    [S("incCGB","A1",5,8,10,"4010",90), S("scottPron","A2",5,8,10,"4010",90), S("cgb","B1",5,8,10,"4010",90), S("scottEZ","B2",5,8,10,"4010",90)],
+    [S("dips","A1",5,6,8,"4010",100), S("incNeutCurl","A2",5,6,8,"4010",100), S("cgbDecl","B1",5,6,8,"4010",100), S("bbCurl","B2",5,6,8,"4010",100)],
+    [S("cgb","A1",10,10,10,"4010",90), S("scottBB","A2",10,10,10,"4010",90), S("decTri","B1",3,10,12,"3110",60), S("hammerInc","B2",3,10,12,"3011",60)],
+    [S("dips","A1",10,6,6,"4010",100), S("bbCurl","A2",10,6,6,"4010",100), S("halfPress","B1",3,6,8,"2210",75), S("zottman","B2",3,6,8,"3010",75)],
+    [S("cgbDecl45","A",10,10,10,"4010",60), S("scottDB","B",10,10,10,"4010",60), S("frenchRope","C1",3,10,12,"3110",45), S("bbCurlSeat","C2",3,10,12,"3011",45)],
+    [S("cgb","A",10,6,6,"4010",90), S("scottEZ","B",10,6,6,"4010",90), S("triEZ","C1",3,6,8,"3010",60), S("hammerStand","C2",3,6,8,"3010",60)]
+  ],
+  T:[
+    [S("thickPress","A1",5,8,10,"4010",90), S("chinClose","A2",5,8,10,"4010",90), S("dbPressPro","B1",5,8,10,"4010",90), S("rowMed","B2",5,8,10,"4010",90)],
+    [S("ohp","A1",5,6,8,"4010",100), S("chinMed","A2",5,6,8,"4010",100), S("dbPressNeu","B1",5,6,8,"4010",100), S("rowWide","B2",5,6,8,"4010",100)],
+    [S("seatPress","A1",10,10,10,"4010",90), S("chinNeu","A2",10,10,10,"4010",90), S("latSeat","B1",3,10,12,"3010",60), S("rowFace","B2",3,10,12,"2012",60)],
+    [S("ohp","A1",10,6,6,"4010",100), S("chinMed","A2",10,6,6,"4010",100), S("dbInc30","B1",3,6,8,"3010",75), S("rowDB","B2",3,6,8,"2010",75)],
+    [S("thickSeat","A",10,10,10,"4010",60), S("pullWide","B",10,10,10,"4010",60), S("latEcc","C1",3,10,12,"3010",45), S("rowDBout","C2",3,10,12,"3011",45)],
+    [S("ohp","A",10,6,6,"4010",90), S("chinLean","B",10,6,6,"4010",90), S("dbDecl30","C1",3,6,8,"3010",60), S("rowDB","C2",3,6,8,"3010",60)]
+  ],
+  L:[
+    [S("squat","A",4,8,10,"3010",150), S("rdl","B",3,8,10,"3010",120), S("legpress","C",3,12,15,"3010",120), S("bss","D1",3,10,12,"2010",60), S("legcurl","D2",3,10,12,"3011",60), S("adduct","E1",2,12,15,"2011",45), S("calfA","E2",3,12,15,"2111",45)],
+    [S("fsquat","A",4,6,8,"3010",180), S("hipthrust","B",4,8,10,"2011",120), S("lunge","C",3,8,10,"2010",90), S("lycurl","D1",3,8,10,"3011",60), S("legext","D2",3,10,12,"3011",60), S("abduct","E1",2,12,15,"2011",45), S("calfC","E2",3,10,12,"2111",45)],
+    [S("hack","A",3,10,12,"3010",120), S("tbdl","B",3,8,10,"2010",150), S("stepup","C",3,10,12,"2010",90), S("legcurl","D1",3,12,15,"3011",60), S("pullthru","D2",3,12,15,"2011",60), S("adduct","E1",2,12,15,"2011",45), S("lpcalf","E2",3,15,20,"2111",45)],
+    [S("squat","A",4,6,8,"3010",180), S("rdl","B",3,6,8,"3010",150), S("smithht","C",3,8,10,"2011",120), S("ffess","D1",3,8,10,"3010",60), S("nordic","D2",3,4,6,"5010",60), S("abduct","E1",2,12,15,"2011",45), S("calfA","E2",3,8,10,"2111",45)],
+    [S("fsquat","A",3,8,10,"3010",150), S("hipthrust","B",3,10,12,"2011",120), S("legpress","C",3,12,15,"3010",120), S("revlunge","D1",3,10,12,"2010",60), S("lycurl","D2",3,12,15,"3011",60), S("adduct","E1",2,12,15,"2011",45), S("calfC","E2",3,15,20,"2111",45)],
+    [S("tbdl","A",4,5,6,"2010",180), S("hack","B",3,6,8,"3010",150), S("bss","C",3,6,8,"3010",90), S("legcurl","D1",3,8,10,"3011",60), S("backext","D2",3,10,12,"2011",60), S("abduct","E1",2,12,15,"2011",45), S("slcalf","E2",3,8,10,"2111",45)]
+  ]
 };
-const TRAIN_MAIN = [{id:"fsquat", name:"Front squat"}, {id:"cdl", name:"Conventional deadlift"}, {id:"zpress", name:"Z-press"}, {id:"bench", name:"Bench press"}];
-const TEST_MAIN = [{id:"squat", name:"Back squat", s:13}, {id:"tbdl", name:"Trap-bar deadlift", s:13}, {id:"ohp", name:"Overhead press", s:14}, {id:"bench", name:"Bench press", s:14}];
-const TARGET_F = {squat:1.10, tbdl:1.10, ohp:1.05, bench:1.08};
-const SWAPS = [
-  ["Neck circuit", [["Weighted chin-tuck head hold", "Supine chin tuck (reps)"], ["Weighted prone head lift", "Prone chin-tuck head lift"], ["Incline W-to-Y raise", "Incline Y-raise"]]],
-  ["Lower A", [["Front squat", "Back squat"], ["Hack squat", "Leg press"], ["Dumbbell walking lunge", "Bulgarian split squat"], ["Lying leg curl", "Seated leg curl"], ["Ab-wheel rollout", "Hanging knee raise"], ["Seated dumbbell lateral raise", "Standing dumbbell lateral raise"], ["Leg-press calf raise", "Standing calf raise"]]],
-  ["Upper A", [["Barbell Z-press", "Standing overhead press"], ["Pull-up", "Lat pulldown"], ["Incline Smith press", "Incline dumbbell press"], ["Wide-grip cable row", "New slot"], ["Side-lying incline lateral raise", "Cable lateral raise"], ["Incline dumbbell fly", "Pec deck fly"], ["Cable rear-delt fly", "Reverse pec deck"]]],
-  ["Lower B", [["Conventional deadlift", "Trap-bar deadlift"], ["Smith-machine hip thrust", "Barbell hip thrust"], ["Dumbbell step-up", "New slot"], ["Nordic curl, lowering only", "Romanian deadlift"], ["Cable crunch", "Pallof press"], ["Machine lateral raise", "Lean-away lateral raise"], ["Single-leg calf raise", "Seated calf raise"]]],
-  ["Upper B", [["Barbell bench press", "Machine chest press"], ["Seal row", "Chest-supported row"], ["Deficit push-up", "New slot"], ["Incline rear-delt raise", "Face pull"], ["High-to-low cable crossover", "Low-to-high cable fly"], ["Lu raise", "New slot"], ["Farmer carry", "New slot"]]]
-];
-const GROUP_ORDER = ["Quads","Glutes & hamstrings","Calves","Side delts","Front delts (pressing)","Rear delts","Chest","Back","Neck & posture","Core"];
+const NECK = [S("neckhold","N1",2,30,60,"",30), S("headlift","N2",2,10,15,"2012",30), S("wy","N3",2,10,15,"2012",30)];
+const TOTAL = 54;
+const GROUP_ORDER = ["Chest & triceps","Biceps & forearms","Shoulders","Back","Quads","Glutes & hamstrings","Inner & outer hip","Calves","Neck & posture"];
+/* names for sessions logged before this program */
+const OLD_NAMES = {zpress:"Barbell Z-press", pullup:"Pull-up", inclsmith:"Incline Smith press", cablerow:"Wide-grip cable row", latSide:"Side-lying lateral raise", inclfly:"Incline dumbbell fly", rdcable:"Cable rear-delt fly", cdl:"Conventional deadlift", ccrunch:"Cable crunch", latM:"Machine lateral raise", bench:"Barbell bench press", sealrow:"Seal row", deficitpu:"Deficit push-up", rearraise:"Incline rear-delt raise", xover:"Cable crossover", luraise:"Lu raise", farmer:"Farmer carry", abwheel:"Ab-wheel rollout"};
+const OLD_TYPES = {LA:"Lower A", UA:"Upper A", LB:"Lower B", UB:"Upper B", TL:"Test lower", TU:"Test upper"};
+
 
 /* ---------- helpers ---------- */
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num = v => { if (v == null || v === "") return null; const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
-const r05 = x => Math.round(x * 2) / 2;
-const r25 = x => Math.round(x / 2.5) * 2.5;
-const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, "");
+const num = v => { if (v == null || v === "") return null; const n = parseFloat(String(v).replace(",", ".").replace("−", "-")); return isFinite(n) ? n : null; };
+const f1 = x => (Math.round(x * 100) / 100).toFixed(2).replace(/\.?0+$/, "");
+const d1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, "");
 const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const isoOf = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -389,525 +500,458 @@ const dateOf = iso => { const p = iso.split("-").map(Number); return new Date(p[
 const todayISO = () => isoOf(new Date());
 const isoAdd = (iso, n) => { const d = dateOf(iso); d.setDate(d.getDate() + n); return isoOf(d); };
 const daysBetween = (a, b) => Math.round((dateOf(b) - dateOf(a)) / 86400000);
-const fmtDate = iso => iso ? dateOf(iso).toLocaleDateString("en-GB", {day:"numeric", month:"short"}) : "";
-const fmtDay = iso => iso ? dateOf(iso).toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"}) : "";
-const e1rm = (kg, reps) => { kg = num(kg); reps = num(reps); if (!(kg > 0) || !(reps >= 1) || reps > 12) return null; return r05(kg * (1 + reps / 30)); };
+const isISO = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const fmtDate = iso => isISO(iso) ? dateOf(iso).toLocaleDateString("en-GB", {day:"numeric", month:"short"}) : "";
+const fmtDay = iso => isISO(iso) ? dateOf(iso).toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"}) : "";
 const LS = {
   get(k, d){ try { const v = localStorage.getItem("b2:" + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem("b2:" + k, JSON.stringify(v)); } catch(e){} }
 };
+const plateVar = p => "--pc:var(--p-" + p + ")";
 
-const ui = {tab: LS.get("tab", "train"), phase: 1, sel: 1, ciw: LS.get("ciw", 0), open: new Set(LS.get("open", [])), manual: false, wdate: null};
+const ui = {tab: LS.get("tab", "train"), block: 1, sel: 1, ck: LS.get("ck", 0), open: new Set(LS.get("open", [])), manual: false, wdate: null, edit: null};
 if (!["train","checkin","guide"].includes(ui.tab)) ui.tab = "train";
-if (!(ui.ciw >= 0 && ui.ciw <= 4)) ui.ciw = 0;
-
+if (!(ui.ck >= 0 && ui.ck <= 6)) ui.ck = 0;
 const state = {sessions:{}, checkins:{}, weights:{}, meta:{}, carry:{}};
 let db = null, status = "connecting", pendingRender = false, autoPicked = false;
 const view = $("#view");
+const disabledAttr = () => (status === "ready" ? "" : " disabled");
 
-const typeOf = n => ORDER[n - 1];
-const phaseOf = n => n <= 4 ? 1 : n <= 8 ? 2 : n <= 12 ? 3 : 4;
-const sid = n => "s" + n;
+/* ---------- sessions: g1..g54 (s1..s14 are the previous block and stay read-only) ---------- */
+const blockOf = n => Math.ceil(n / 9);
+const roundOf = n => Math.floor(((n - 1) % 9) / 3) + 1;
+const dayOf = n => DAYS[(n - 1) % 3];
+const sid = n => "g" + n;
 const sess = n => state.sessions[sid(n)] || null;
-const exList = n => TYPES[typeOf(n)].ex;
-const setsFor = (ex, n) => ex.sets[phaseOf(n) - 1] || 0;
+const exList = n => RX[dayOf(n)][blockOf(n) - 1].concat(NECK);
+const isLeg = n => dayOf(n) === "L";
 const carry = () => state.carry.block1 || null;
+const valid = x => !!x && num(x.reps) > 0;
+const logOf = (n, id) => { const s = sess(n); return (s && s.ex && s.ex[id]) || []; };
 function ensureSess(n){
-  const id = sid(n);
-  if (!state.sessions[id]) state.sessions[id] = {n:n, type:typeOf(n), done:false, date:null, note:"", ex:{}};
-  if (!state.sessions[id].ex) state.sessions[id].ex = {};
-  return state.sessions[id];
+  const id = sid(n), s = state.sessions[id] || (state.sessions[id] = {n:n, p:"gvt", type:dayOf(n), done:false, date:null, note:"", ex:{}, load:{}, rules:{}});
+  ["ex","load","rules"].forEach(k => { if (!s[k]) s[k] = {}; });
+  return s;
 }
-function rirFor(ex, n){
-  const p = phaseOf(n);
-  if (p === 4) return ex.test ? "Test · RIR 1" : "RIR 3";
-  return "RIR " + (ex.cmp ? ["2–3","2","1"][p - 1] : ["2–3","2","0–1 last set"][p - 1]);
+const saveSess = n => queueSave("sessions/" + sid(n), () => state.sessions[sid(n)]);
+const planned = n => exList(n).reduce((a, e) => a + e.sets, 0);
+const logged = n => exList(n).reduce((a, e) => a + logOf(n, e.id).slice(0, e.sets).filter(valid).length, 0);
+function completion(ex, n){
+  const L = logOf(n, ex.id); if (!L.some(valid)) return null;
+  let r = 0; for (let i = 0; i < ex.sets; i++) r += Math.min(ex.hi, (L[i] && num(L[i].reps)) || 0);
+  return r / (ex.sets * ex.hi);
 }
-function plannedSets(n){ return exList(n).reduce((a, e) => a + setsFor(e, n), 0); }
-function loggedSets(n){
-  const s = sess(n); if (!s || !s.ex) return 0;
-  let c = 0;
-  exList(n).forEach(e => { (s.ex[e.id] || []).slice(0, setsFor(e, n)).forEach(x => { if (x && num(x.reps) > 0) c++; }); });
-  return c;
-}
-function bestE1(n, id){
-  const s = sess(n); if (!s || !s.ex || !s.ex[id]) return null;
-  let b = null; s.ex[id].forEach(x => { if (!x) return; const v = e1rm(x.kg, x.reps); if (v != null && (b == null || v > b)) b = v; });
-  return b;
-}
-function bestHold(n){
-  const s = sess(n); if (!s || !s.ex || !s.ex.neckhold) return null;
-  let b = null; s.ex.neckhold.forEach(x => { if (x && num(x.kg) > 0) return; const v = x && num(x.reps); if (v != null && v > 0 && (b == null || v > b)) b = v; });
-  return b;
-}
-function holdTop(n){
-  const s = sess(n); if (!s || !s.ex || !s.ex.neckhold) return null;
-  let b = null;
-  s.ex.neckhold.forEach(x => { const sec = x && num(x.reps); if (!(sec > 0)) return; const kg = num(x.kg) > 0 ? num(x.kg) : 0; if (!b || kg > b.kg || (kg === b.kg && sec > b.s)) b = {kg:kg, s:sec}; });
-  return b;
-}
-const fmtHold = t => t ? (t.kg ? f1(t.kg) + ' kg × ' : '') + f1(t.s) + ' s' : '–';
-function startISO(){ const st = state.meta.plan && state.meta.plan.start; return st && /^\d{4}-\d{2}-\d{2}$/.test(st) ? st : null; }
-function plannedDate(n){ const st = startISO(); return st ? isoAdd(st, 2 * (n - 1)) : null; }
-function nextSession(){ for (let n = 1; n <= 14; n++){ const s = sess(n); if (!s || !s.done) return n; } return null; }
-function doneCount(){ let c = 0; for (let n = 1; n <= 14; n++){ const s = sess(n); if (s && s.done) c++; } return c; }
-function schedule(){
-  const st = startISO(); if (!st) return null;
-  const t = todayISO(); let expected = 0;
-  for (let n = 1; n <= 14; n++) if (plannedDate(n) < t) expected++;
-  const done = doneCount();
-  return {expected:expected, done:done, diff:done - expected};
-}
-
-/* ---------- reference & suggestion ---------- */
-const hasLog = L => Array.isArray(L) && L.some(x => x && num(x.reps) > 0);
-function prevLog(ex, n){
-  for (let m = n - 1; m >= 1; m--){
-    const s = sess(m); const L = s && s.ex && s.ex[ex.id];
-    if (hasLog(L)) return {label:"#" + m, m:m, sets:L.filter(x => x && num(x.reps) > 0)};
-  }
-  const c = carry();
-  if (c && c.ex && hasLog(c.ex[ex.id])) return {label:"Block 1", m:0, sets:c.ex[ex.id].filter(x => x && num(x.reps) > 0)};
+function nextSession(){ for (let n = 1; n <= TOTAL; n++){ const s = sess(n); if (!s || !s.done) return n; } return null; }
+const doneCount = () => { let c = 0; for (let n = 1; n <= TOTAL; n++){ const s = sess(n); if (s && s.done) c++; } return c; };
+function startISO(){
+  const st = state.meta.gvt && state.meta.gvt.start; if (isISO(st)) return st;
+  for (let n = 1; n <= TOTAL; n++){ const s = sess(n); if (s && isISO(s.date)) return s.date; }
   return null;
 }
-function suggestion(ex, prev, n){
-  if (!prev || phaseOf(n) === 4) return null;
-  if (ex.loaded && prev.sets.every(x => !(num(x.kg) > 0))) return {cls:"up", text:"Progress: add the 1.25 kg plate"};
-  const reps = prev.sets.map(x => num(x.reps));
-  const soft = ex.mode || ex.neck;
-  if (reps.every(r => r >= ex.hi)) return {cls:"up", text:(soft ? "Progress: " : "Add load: ") + ex.inc};
-  if (reps.filter(r => r < ex.lo).length >= 2) return {cls:"hold", text:soft ? "Stay at this level" : "Hold this load"};
-  return {cls:"reps", text:ex.mode === "hold" ? "Same position, hold longer" : soft ? "Same level, chase reps" : "Same load, chase reps"};
+/* Rolling dates: each session is planned from the last one actually done, so a missed day moves the plan instead of breaking it. */
+function planDates(){
+  const out = [null], t = todayISO(); let prev = null, gap = 0, live = false;
+  for (let n = 1; n <= TOTAL; n++){
+    const s = sess(n); let d;
+    if (s && s.done && isISO(s.date)) d = s.date;
+    else {
+      d = prev ? isoAdd(prev, gap) : (startISO() || t);
+      if (!live){ if (d < t) d = t; live = true; }
+    }
+    out.push(d); prev = d; gap = DAY[dayOf(n)].gap;
+  }
+  return out;
 }
-function fmtSets(sets, ex){
-  if (ex.mode === "hold") return sets.map(x => (num(x.kg) > 0 ? f1(num(x.kg)) + " kg × " : "") + num(x.reps) + " s").join(" · ");
-  return sets.map(x => { const kg = num(x.kg); return (kg != null ? f1(kg) : (ex.bw ? "BW" : "–")) + "×" + num(x.reps); }).join(" · ") + (ex.unit2 ? " " + ex.unit2 : "");
+function mins(n){
+  let s = 0;
+  exList(n).forEach(e => { s += e.sets * (setSecs(e) + e.rest); });
+  return Math.round((s / 60 + (isLeg(n) ? 8 : 4)) / 5) * 5;
 }
-const F5 = 1 + 5 / 30;
-function bestIn(id, from, to){ let b = null; for (let n = from; n <= to; n++){ const v = bestE1(n, id); if (v != null && (b == null || v > b)) b = v; } return b; }
-function matchE1(id){
-  if (id === "bench"){ const b = bestIn("bench", 1, 12); return b == null ? null : {e1:b, src:"your best Block 2 bench"}; }
-  const cy = carry(); const v = cy && cy.e1 ? num(cy.e1[id]) : null;
-  return v == null ? null : {e1:v, src:"your Block 1 best"};
-}
-function targetE1(id){
-  if (id === "bench"){ const b = bestIn("bench", 1, 4); return b == null ? null : r05(b * TARGET_F.bench); }
-  const cy = carry(); const v = cy && cy.e1 ? num(cy.e1[id]) : null;
-  return v == null ? null : r05(v * TARGET_F[id]);
-}
-function startHint(ex){
-  const c = carry(); if (!ex.start || !c || !c.ex) return null;
-  const k = topKg(c.ex[ex.start.from]); if (k == null) return null;
-  const step = ex.start.step || 2.5, v = Math.round(k * ex.start.f / step) * step;
-  return 'First time: start near ' + f1(v) + ' kg' + (ex.start.note ? ' ' + ex.start.note : '') + ', based on your Block 1 ' + ex.start.label + ' at ' + f1(k) + ' kg. Leave 3 reps in the tank.';
-}
+const digits = t => String(t || "").split("").map(c => c === "X" ? 1 : +c);
+const repSecs = ex => digits(ex.tempo).reduce((a, b) => a + b, 0);
+const setSecs = ex => ex.hold ? ex.hi : ex.hi * repSecs(ex) * (ex.side ? 2 : 1);
 
-/* ---------- rendering ---------- */
+/* ---------- loads ---------- */
+const pctAt = r => PCT[Math.max(1, Math.min(PCT.length - 1, Math.round(r)))];
+const maxFrom = (kg, reps) => { kg = num(kg); reps = num(reps); return kg > 0 && reps >= 1 ? kg / pctAt(reps) : null; };
+const slotPct = (ex, n) => ex.main ? BLOCKS[blockOf(n) - 1].pct : ex.hi >= 10 ? 0.62 : 0.72;
+const roundTo = (x, st) => Math.floor(x / st + 0.25) * st;
+const best = (L, extra) => { let b = null; (L || []).forEach(x => { if (!valid(x)) return; const v = maxFrom(x.kg, num(x.reps) + (extra || 0)); if (v && (!b || v > b)) b = v; }); return b; };
+/* Estimated 1-rep max for an exercise from this program's logs, else from the older log. */
+function estMax(id, before){
+  const leg = RX.L.some(d => d.some(e => e.id === id));
+  for (let m = before - 1; m >= 1; m--){
+    const ex = exList(m).find(e => e.id === id); if (!ex) continue;
+    const L = logOf(m, id).filter(valid); if (!L.length) continue;
+    if (leg){ const v = best(L, 2); if (v) return {v:v, src:"session " + m}; continue; }
+    const kg = Math.min.apply(null, L.map(x => num(x.kg)).filter(k => k > 0));
+    if (isFinite(kg)) return {v:kg / slotPct(ex, m), src:"session " + m};
+  }
+  for (let m = 14; m >= 1; m--){ const s = state.sessions["s" + m]; const v = s && s.ex && best(s.ex[id]); if (v) return {v:v, src:"your Block 2 log"}; }
+  const c = carry(); if (c){ const v = (c.ex && best(c.ex[id])) || null, e = c.e1 && num(c.e1[id]); if (v || e) return {v:Math.max(v || 0, e || 0), src:"your Block 1 log"}; }
+  return null;
+}
+function estFor(ex, n){
+  if (ex.signed || ex.hold) return null;
+  const tries = [[ex.id, 1]].concat(ex.ref || []);
+  for (const t of tries){ const r = estMax(t[0], n); if (r) return {v:r.v * t[1], src:r.src, direct:t[0] === ex.id}; }
+  return null;
+}
+function prevIn(ex, n){ for (let m = n - 3; m > (blockOf(n) - 1) * 9; m -= 3) if (logOf(m, ex.id).some(valid)) return m; return null; }
+function anyNeckPrev(ex, n){
+  for (let m = n - 1; m >= 1; m--) if (logOf(m, ex.id).some(valid)) return {L:logOf(m, ex.id).filter(valid), label:"#" + m};
+  for (let m = 14; m >= 1; m--){ const s = state.sessions["s" + m], L = s && s.ex && s.ex[ex.id]; if (L && L.some(valid)) return {L:L.filter(valid), label:"Block 2, #" + m}; }
+  return null;
+}
+/* What to load today. Returns {kg, cls, html}. */
+function suggest(ex, n){
+  if (ex.neck){
+    const p = anyNeckPrev(ex, n); if (!p) return {kg:null, cls:"", html:"Learn the position before adding load."};
+    const kg = num(p.L[0].kg), full = p.L.every(x => num(x.reps) >= ex.hi);
+    return full ? {kg:(kg || 0) + 1.25, cls:"up", html:"<b>Add 1.25 kg.</b> Every set reached the top last time."} : {kg:kg, cls:"", html:"<b>Same level.</b> Build toward " + ex.hi + (ex.hold ? " s" : " reps") + "."};
+  }
+  const m = prevIn(ex, n);
+  if (m){
+    const raw = logOf(m, ex.id).slice(0, ex.sets), L = raw.filter(valid), kgs = L.map(x => num(x.kg)).filter(k => k != null);
+    const kg = kgs.length ? (ex.main ? Math.min.apply(null, kgs) : kgs[kgs.length - 1]) : null;
+    const mixed = new Set(kgs).size > 1, all = L.length >= ex.sets && raw.every(x => valid(x) && num(x.reps) >= ex.hi);
+    const from = (sess(m) || {}).date, to = (sess(n) || {}).date || todayISO();
+    if (all && isISO(from) && daysBetween(from, to) > 10) return {kg:kg, cls:"hold", html:"<b>Repeat last load.</b> " + daysBetween(from, to) + " days since you did this, so earn it again before going up."};
+    if (all && !(ex.main && mixed)){
+      const up = kg == null || (ex.signed && kg <= 0) ? (kg || 0) + 2.5 : Math.max(kg + 0.5, Math.round(kg * 1.05 * 2) / 2);
+      return {kg:up, cls:"up", html:"<b>Go up" + (kg > 0 ? " 2.5–5%" : "") + ".</b> Every set was complete. Use the nearest load you have" + (kg > 0 && 2.5 / kg > 0.06 && !ex.ph ? "; if your smallest plates jump past 5%, repeat " + f1(kg) + " kg instead" : "") + "."};
+    }
+    if (ex.main){
+      if (L.length < ex.sets) return {kg:kg, cls:"hold", html:"<b>Same load.</b> Only " + L.length + " of " + ex.sets + " sets were logged last time. Finish them all before going up."};
+      const miss = raw.findIndex(x => !valid(x) || num(x.reps) < ex.lo);
+      if (miss >= 0 && miss < ex.sets / 2 && kg > 0) return {kg:roundTo(kg * 0.93, ex.ph ? 0.5 : 2.5), cls:"hold", html:"<b>Drop 5–10%.</b> Reps fell short as early as set " + (miss + 1) + ", so the load was too heavy for " + ex.sets + " sets."};
+      return {kg:kg, cls:"hold", html:mixed ? "<b>One load for every set.</b> Last time it changed mid-way; hold " + f1(kg) + " kg throughout." : "<b>Same load.</b> Go up only when all " + ex.sets + " sets reach " + ex.hi + " reps."};
+    }
+    return {kg:kg, cls:"hold", html:"<b>Same load, chase reps.</b> Go up when every set reaches " + ex.hi + "."};
+  }
+  const e = estFor(ex, n);
+  if (e){
+    const p = isLeg(n) ? pctAt(ex.hi + 3) : slotPct(ex, n);
+    const kg = Math.max(ex.ph ? 1 : 2.5, roundTo(e.v * p, ex.step));
+    return {kg:kg, cls:"", html:"<b>Starting load</b>, " + Math.round(p * 100) + "% of an estimated " + d1(e.v) + " kg max, from " + esc(e.src) + (e.direct ? "" : " (a related lift, so adjust after set 1)") + "."};
+  }
+  if (ex.signed) return {kg:null, cls:"", html:ex.id === "dips" ? "<b>Blank is bodyweight.</b> Machine assistance goes in as a minus number." : "<b>Start with bodyweight.</b> Leave the load blank."};
+  return {kg:null, cls:"", html:ex.hi >= 10 ? "<b>No history yet.</b> Pick a load you could lift about " + (ex.main ? 20 : 15) + " times, or use the load finder." : "<b>No history yet.</b> Pick a load you could lift about " + (ex.main ? 12 : 10) + " times, or use the load finder."};
+}
+const loadOf = (ex, n) => { const s = sess(n); if (s && s.load && ex.id in s.load) return {kg:s.load[ex.id], sug:false}; const g = suggest(ex, n); return {kg:g.kg, sug:g.kg != null}; };
+
+/* ---------- the book's rules, scored per session ---------- */
+function restStats(n){
+  const T = [];
+  RX[dayOf(n)][blockOf(n) - 1].forEach(ex => logOf(n, ex.id).slice(0, ex.sets).forEach(x => { if (valid(x) && x.t) T.push({t:x.t, ex:ex}); }));
+  T.sort((a, b) => a.t - b.t);
+  const over = [];
+  for (let i = 1; i < T.length; i++){
+    const a = T[i - 1], b = T[i]; if (a.ex.tag[0] !== b.ex.tag[0]) continue;
+    over.push((b.t - a.t) / 1000 - a.ex.rest - setSecs(b.ex));
+  }
+  if (over.length < 5) return null;
+  const s = over.slice().sort((a, b) => a - b), med = s[Math.floor(s.length / 2)];
+  return {med:Math.round(med), hit:over.filter(o => o >= -25 && o <= 30).length / over.length, n:over.length};
+}
+function score(n){
+  const s = sess(n) || {}, R = s.rules || {}, D = RX[dayOf(n)][blockOf(n) - 1], out = [];
+  const mains = D.filter(e => e.main), started = D.some(e => logOf(n, e.id).some(valid));
+  const add = (id, auto, ok, label, detail) => out.push({id:id, auto:auto, ok:ok, label:label, detail:detail});
+  if (!isLeg(n)){
+    const used = mains.filter(e => logOf(n, e.id).filter(valid).length > 1);
+    const bad = used.filter(e => new Set(logOf(n, e.id).slice(0, e.sets).filter(valid).map(x => num(x.kg))).size > 1);
+    add("load", true, used.length ? !bad.length : null, "Same weight on every set", bad.length ? "Changed on: " + bad.map(e => e.name).join(", ") : "Checked from your log, main lifts.");
+  }
+  const watch = isLeg(n) ? D : mains;
+  const full = watch.every(e => logOf(n, e.id).filter(valid).length >= e.sets);
+  let got = 0, want = 0; watch.forEach(e => { want += e.sets * e.hi; got += (completion(e, n) || 0) * e.sets * e.hi; });
+  const need = watch.every(e => logOf(n, e.id).slice(0, e.sets).every(x => valid(x) && num(x.reps) >= e.lo));
+  add("reps", true, started ? (full ? need : (s.done ? false : null)) : null, isLeg(n) ? "Every set inside its rep range" : "Every set and rep completed", started ? Math.round(got) + " of " + want + " target reps." : "Checked from your log.");
+  const rs = restStats(n);
+  add("rest", true, rs ? rs.hit >= 0.7 : null, "Rest kept constant", rs ? (Math.abs(rs.med) <= 5 ? "Typical rest on target." : "Typical rest about " + Math.abs(rs.med) + " s " + (rs.med > 0 ? "longer" : "shorter") + " than prescribed.") + " Estimated from your set taps and the tempo." : "Tap each set as you finish it and the app works this out.");
+  let gap = null; for (let m = n - 3; m >= 1 && gap == null; m -= 3){ const p = sess(m); if (p && p.done && isISO(p.date)) gap = daysBetween(p.date, isISO(s.date) ? s.date : todayISO()); }
+  add("gap", true, gap == null ? null : gap >= 4, "Four to five days since this body part", gap == null ? "Starts counting from round 2." : gap + " day" + (gap === 1 ? "" : "s") + " since the last " + DAY[dayOf(n)].tab.toLowerCase() + " day.");
+  const tap = (id, label, detail) => add(id, false, R[id] == null ? null : !!R[id], label, detail);
+  tap("tempo", "Tempo followed", isLeg(n) ? "Slow lowering on every rep." : "4 s down on the main lifts. Tap a card's tempo button for a pacer.");
+  tap("strict", "Counted only strict reps", "No bounce, swing or half reps in the log.");
+  tap("clean", "No forced reps, negatives or drop sets", "The volume does the work.");
+  if (!isLeg(n)) tap("effort", "Only the last sets were hard", "Early sets easy, last three tough, only the final one near your limit.");
+  else tap("effort", "Stopped with reps in reserve", "3 left in round 1, 2 in round 2, 1–2 in round 3.");
+  return out;
+}
+const scoreSum = n => { const r = score(n).filter(x => x.ok != null); return {y:r.filter(x => x.ok).length, n:r.length}; };
+
+/* ---------- train ---------- */
 function setStatusLine(){
-  const sc = schedule(), nx = nextSession();
-  let t = "14 sessions · every other day";
-  if (sc) t = nx == null ? "All 14 sessions done" : "Session " + nx + " of 14 · " + (sc.diff >= 0 ? "on schedule" : (-sc.diff) + " behind plan");
-  else t += " · set a start date in Check-in";
-  $("#calLine").textContent = t;
+  const nx = nextSession(); let t;
+  if (nx == null) t = "All 54 sessions done";
+  else { const P = planDates(); t = "Session " + nx + " of 54 · finish about " + fmtDate(P[TOTAL]); }
+  $("#calLine").textContent = t; $("#blk").textContent = nx == null ? "Done" : "Phase " + BLOCKS[blockOf(nx) - 1].phase;
   const b = $("#banner");
   if (status === "off"){ b.hidden = false; b.textContent = "Logging is off here. Open this page in Claude while signed in to save sets and check-ins; the plan itself works anywhere."; }
   else if (status === "readonly"){ b.hidden = false; b.textContent = "You can view this log but not change it."; }
   else b.hidden = true;
 }
-const disabledAttr = () => (status === "ready" ? "" : " disabled");
-
 function renderAll(){
   pendingRender = false;
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === ui.tab)));
   setStatusLine();
-  if (ui.tab === "train") view.innerHTML = renderTrain();
-  else if (ui.tab === "checkin") view.innerHTML = renderCheckin();
-  else view.innerHTML = renderGuide();
+  view.innerHTML = ui.tab === "train" ? renderTrain() : ui.tab === "checkin" ? renderCheckin() : renderGuide();
   view.querySelectorAll("details[data-key]").forEach(d => { if (ui.open.has(d.dataset.key)) d.open = true; });
-  if (ui.tab === "train" && typeof ui.sel === "number"){ const t = view.querySelector("#sess-note"); if (t){ const s = sess(ui.sel); t.value = (s && s.note) || ""; } }
 }
 function isEditing(){ const a = document.activeElement; return !!(a && view.contains(a) && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")); }
 function scheduleRender(){ if (isEditing()){ pendingRender = true; return; } renderAll(); }
-const plateVar = p => "--pc:var(--p-" + p + ")";
 
-function renderNext(){
-  const nx = nextSession(), sc = schedule();
-  let h = '<section class="next" aria-label="Up next">';
-  if (nx == null){
-    h += '<div class="next-main"><div class="eyebrow">Block 2</div><b class="next-title">All 14 sessions done</b><span class="help">Log the End wk 4 check-in and a side photo, then ask for Block 3.</span></div>';
-  } else {
-    const T = TYPES[typeOf(nx)], pd = plannedDate(nx);
-    h += '<div class="next-main"><div class="eyebrow">Up next</div><b class="next-title">#' + nx + ' · ' + esc(T.title) + '</b><span class="help">' + (pd ? 'Planned ' + esc(fmtDay(pd)) : 'Set a start date in Check-in to see planned dates') + '</span></div><div class="next-side">';
-    if (sc) h += sc.diff >= 0 ? '<span class="pill good">' + (sc.diff > 0 ? sc.diff + ' ahead' : 'On schedule') + '</span>' : '<span class="pill warn">' + (-sc.diff) + ' behind plan</span>';
-    if (ui.sel !== nx) h += '<button type="button" class="btn" data-goto="' + nx + '">Open #' + nx + '</button>';
-    h += '</div>';
-  }
-  h += '</section>';
-  const c0 = state.checkins.w0;
-  if (status === "ready" && (!c0 || num(c0.waist) == null))
-    h += '<button type="button" class="nudge" data-gotab="checkin"><b>Before session 1:</b> log your waist and a morning weight in Check-in. Block 1 has no waist number, so it can\'t show whether the belly shrank. Open Check-in →</button>';
-  return h;
+function gate(){
+  const rows = []; [16, 18].forEach(n => RX[dayOf(n)][1].forEach(e => { const c = completion(e, n); if (c != null) rows.push({e:e, c:c}); }));
+  if (!rows.length) return "";
+  const weak = rows.filter(r => r.c < 0.9);
+  return '<div class="verdict" style="--tone:var(--' + (weak.length ? "warn" : "good") + ')"><span class="dot"></span><span>' + (weak.length
+    ? "<b>Go into ten sets carefully.</b> In your last Phase I round these stayed under 90% of target reps: " + weak.map(r => esc(r.e.name) + " (" + Math.round(r.c * 100) + "%)").join(", ") + ". Start round 1 about 10% lighter than suggested."
+    : "<b>Ready for ten sets.</b> You finished Phase I with at least 90% of target reps on every lift logged in the last round.") + '</span></div>';
 }
-
-function renderTrain(){
-  const ph = PHASES[ui.phase - 1];
-  let h = renderNext();
-  h += '<div class="plates" role="group" aria-label="Phase">';
-  PHASES.forEach(x => {
-    const done = x.sessions.filter(n => { const s = sess(n); return s && s.done; }).length;
-    h += '<button type="button" class="plate-btn" data-phase="' + x.p + '" aria-pressed="' + (x.p === ui.phase) + '" style="' + plateVar(x.plate) + '">' +
-      '<span class="disc' + (x.plate === "yellow" ? " y" : "") + '">' + x.p + '</span>' +
-      '<span class="plate-txt"><b>' + esc(x.name) + '</b><span class="num">' + done + '/' + x.sessions.length + ' done</span></span></button>';
-  });
-  h += '</div>';
-  h += '<div class="brief" style="' + plateVar(ph.plate) + '"><span class="eff">' + esc(ph.eff) + '</span><p><strong>Sessions ' + ph.sessions[0] + '–' + ph.sessions[ph.sessions.length - 1] + ', ' + esc(ph.name) + '.</strong> ' + esc(ph.brief) + '</p></div>';
+function renderNext(P){
   const nx = nextSession();
-  h += '<div class="days" role="group" aria-label="Session" style="--cols:' + (ph.sessions.length + 1) + '">';
-  ph.sessions.forEach(n => {
-    const s = sess(n);
-    h += '<button type="button" class="day-btn' + (n === nx ? ' is-next' : '') + '" data-sel="' + n + '" aria-pressed="' + (ui.sel === n) + '"><b>' + n + (s && s.done ? ' <span class="tick" aria-label="done">✓</span>' : '') + '</b><span>' + esc(TYPES[typeOf(n)].tab) + '</span></button>';
-  });
-  h += '<button type="button" class="day-btn" data-sel="off" aria-pressed="' + (ui.sel === "off") + '"><b>+</b><span>Off days</span></button></div>';
-  h += ui.sel === "off" ? renderOff() : renderSession(ui.sel);
+  let h = '<section class="next" aria-label="Up next">';
+  if (nx == null) return h + '<div class="next-main"><div class="eyebrow">German Volume Training</div><b class="next-title">All 54 sessions done</b><span class="help">Log the last check-in. The book is clear that GVT is not a year-round plan, so ask for a different block next.</span></div></section>';
+  const D = DAY[dayOf(nx)], d = P[nx], t = todayISO();
+  h += '<div class="next-main"><div class="eyebrow">' + (d === t ? "Today" : "Up next") + '</div><b class="next-title">#' + nx + ' · ' + esc(D.title) + '</b><span class="help">' + (d === t ? "Ready when you are" : "Planned " + esc(fmtDay(d))) + ' · about ' + mins(nx) + ' min</span></div>';
+  if (ui.sel !== nx) h += '<div class="next-side"><button type="button" class="btn" data-goto="' + nx + '">Open #' + nx + '</button></div>';
+  h += '</section>';
+  if (d > t && nx > 1) h += '<div class="verdict" style="--tone:var(--accent)"><span class="dot"></span><span><b>Rest day.</b> Muscle from this program is built between sessions. Easy walking is fine; skip extra cardio.</span></div>';
+  const c0 = state.checkins.g0;
+  if (status === "ready" && nx <= 3 && (!c0 || num(c0.waist) == null || num(c0.chest) == null)) h += '<button type="button" class="nudge" data-gotab="checkin"><b>Before session 1:</b> log your start measurements in Check-in. Without them nothing can show what twelve weeks of this did. Open Check-in →</button>';
   return h;
 }
-
-function renderSession(n){
-  const T = TYPES[typeOf(n)], s = sess(n), ph = PHASES[phaseOf(n) - 1], pd = plannedDate(n);
-  const when = s && s.done ? 'Done ' + fmtDay(s.date) : pd ? 'Planned ' + fmtDay(pd) : '';
-  let h = '<section class="sess-head"><div><div class="eyebrow">Session ' + n + ' of 14 · ' + esc(ph.name) + ' · ' + esc(T.mins) + (when ? ' · ' + esc(when) : '') + '</div><h2>' + esc(T.title) + '</h2><p class="focus">' + esc(T.focus) + '</p></div>' +
-    '<div class="sess-actions"><span class="prog" id="prog">' + loggedSets(n) + '/' + plannedSets(n) + ' sets</span>' +
-    '<button type="button" class="btn' + (s && s.done ? ' on' : '') + '" data-done' + disabledAttr() + '>' + (s && s.done ? 'Done ✓' : 'Mark done') + '</button></div></section>';
-  h += '<details class="warm" data-key="warm"><summary>Warm-up · 8 min</summary><ol>' +
-    '<li>5 min easy bike or rower.</li>' +
-    '<li>10 bodyweight squats, 10 leg swings each way, 15 band pull-aparts, 10 arm circles each way.</li>' +
-    '<li>Ramp up the first lift: empty bar × 10, about 50% × 5, 70% × 3, 85% × 1–2, then your work sets.</li></ol></details>';
-  const done = new Set();
-  T.ex.forEach(ex => {
-    if (done.has(ex.id) || setsFor(ex, n) === 0) return;
-    if (ex.ss){
-      const pair = T.ex.filter(e => e.ss === ex.ss && setsFor(e, n) > 0);
-      pair.forEach(e => done.add(e.id));
-      const G = GROUPS[ex.ss];
-      const label = G ? '<b>' + esc(G.title) + '</b> · ' + esc(G.text)
-        : '<b>Superset ' + ex.ss + '</b> · one set of ' + ex.ss + 'a, straight into ' + ex.ss + 'b, then rest ' + mmss(pair[pair.length - 1].rest) + '. If one has an extra set, finish it alone.';
-      h += '<div class="ss' + (G && G.neck ? ' neck' : '') + '"><div class="ss-label">' + label + '</div>' + pair.map(e => exCard(e, n)).join("") + '</div>';
-    } else { done.add(ex.id); h += exCard(ex, n); }
+function renderTrain(){
+  const P = planDates(), B = BLOCKS[ui.block - 1], nx = nextSession();
+  let h = renderNext(P) + '<div class="plates" role="group" aria-label="Block">';
+  [0,2,4,1,3,5].forEach(i => { const x = BLOCKS[i];
+    let done = 0; for (let n = x.b * 9 - 8; n <= x.b * 9; n++){ const s = sess(n); if (s && s.done) done++; }
+    h += '<button type="button" class="plate-btn" data-block="' + x.b + '" aria-pressed="' + (x.b === ui.block) + '" style="' + plateVar(x.plate) + '"><span class="disc' + (x.plate === "yellow" ? " y" : "") + '">' + x.phase + '</span><span class="plate-txt"><b>' + x.kind + '</b><span class="num">' + esc(x.dose) + '</span><span class="num">' + done + '/9</span></span></button>';
   });
-  h += '<details class="warm" data-key="cool"><summary>Cool-down · 3 min</summary><ol>' +
-    '<li>Doorway pec stretch, 2 × 30 s per side: forearm on the door frame at shoulder height, step through until the front of the chest opens. Chin stays tucked.</li>' +
-    '<li>Foam-roller upper-back extension, 60 s: roller across the upper back, hands behind the head, gently extend over it at 3–4 spots.</li></ol></details>';
-  h += '<div class="notes"><label class="eyebrow" for="sess-note">Session notes · energy, pain, swaps used</label><textarea id="sess-note" data-note placeholder="e.g. Slept 5 h, dropped one set everywhere. Left knee fine."' + disabledAttr() + '></textarea></div>';
-  return h;
+  h += '</div><div class="brief" style="' + plateVar(B.plate) + '"><span class="eff">' + esc(B.dose) + '</span><p><strong>Phase ' + B.phase + ', ' + B.kind.toLowerCase() + ' block.</strong> ' + esc(B.brief) + '</p></div>';
+  if (B.b === 3) h += gate();
+  h += '<div class="grid9" role="group" aria-label="Session">';
+  for (let r = 1; r <= 3; r++){
+    h += '<span class="rl">Round ' + r + '</span>';
+    for (let d = 0; d < 3; d++){
+      const n = (B.b - 1) * 9 + (r - 1) * 3 + d + 1, s = sess(n);
+      h += '<button type="button" class="day-btn' + (n === nx ? ' is-next' : '') + '" data-sel="' + n + '" aria-pressed="' + (ui.sel === n) + '"><b>' + DAY[DAYS[d]].tab + (s && s.done ? ' <span class="tick" aria-label="done">✓</span>' : '') + '</b><span>' + esc(fmtDate(P[n])) + '</span></button>';
+    }
+  }
+  return h + '</div>' + renderSession(ui.sel, P);
 }
-
+function renderSession(n, P){
+  const D = DAY[dayOf(n)], s = sess(n), B = BLOCKS[blockOf(n) - 1], list = RX[dayOf(n)][blockOf(n) - 1], r = roundOf(n);
+  let h = '<section class="sess-head"><div><div class="eyebrow">Session ' + n + ' of 54 · Phase ' + B.phase + ' ' + B.kind.toLowerCase() + ' · round ' + r + ' of 3 · ' + (s && s.done ? 'Done ' + esc(fmtDay(s.date)) : esc(fmtDay(P[n]))) + '</div><h2>' + esc(D.title) + '</h2><p class="focus">' + esc(D.focus) + '</p></div><div class="sess-actions"><span class="prog" id="prog">' + logged(n) + '/' + planned(n) + ' sets</span></div></section>';
+  h += '<details class="warm" data-key="warm"><summary>Warm-up</summary><ol>' + (isLeg(n)
+    ? '<li>5 min easy bike or rower.</li><li>10 bodyweight squats, 10 leg swings each way, 10 hip hinges.</li><li>Ramp the first lift: empty bar × 10, half the load × 5, about 75% × 3.</li>'
+    : '<li>Up to 5 min of easy cardio to get warm, no more. Your working loads are light enough to warm you up.</li><li>15 band pull-aparts, 10 arm circles each way.</li><li>One light set of 8 on each of the first two lifts.</li>') + '</ol></details>';
+  const letters = [...new Set(list.map(e => e.tag[0]))];
+  letters.forEach(l => {
+    const g = list.filter(e => e.tag[0] === l);
+    if (g.length > 1) h += '<div class="ss"><div class="ss-label"><b>Pair ' + l + '</b> · one set of ' + g[0].tag + ', rest ' + mmss(g[0].rest) + ', one set of ' + g[1].tag + ', rest ' + mmss(g[1].rest) + ', repeat.</div>' + g.map(e => exCard(e, n)).join("") + '</div>';
+    else h += exCard(g[0], n);
+  });
+  h += '<div class="ss neck"><div class="ss-label"><b>Neck & posture</b> · at the end, where the book puts corrective work. N1, N2, N3 back to back, rest 30 s, repeat.</div>' + NECK.map(e => exCard(e, n)).join("") + '</div>';
+  h += rulesPanel(n);
+  h += '<div class="notes"><label class="eyebrow" for="sess-note">Session notes · energy, pain, swaps used</label><textarea id="sess-note" data-note placeholder="e.g. No thick bar, used fat grips. Left elbow fine."' + disabledAttr() + '>' + esc(s && s.note) + '</textarea></div>';
+  return h + '<button type="button" class="btn finish' + (s && s.done ? ' on' : '') + '" data-done' + disabledAttr() + '>' + (s && s.done ? 'Done ✓ (tap to reopen)' : 'Finish session') + '</button>';
+}
+function rulesPanel(n){
+  const q = scoreSum(n);
+  return '<div class="panel" id="rules"><h2>' + (isLeg(n) ? 'Session rules' : 'The book\'s rules') + (q.n ? ' · ' + q.y + '/' + q.n : '') + '</h2><p class="help">Squares with a dark edge are yours to tap. The others are read from your log.</p><ul class="rules">' + score(n).map(r => {
+    const c = r.ok == null ? "" : r.ok ? " y" : " n", m = r.ok == null ? "" : r.ok ? "✓" : "✕";
+    return '<li>' + (r.auto ? '<span class="mk' + c + '" role="img" aria-label="' + (r.ok == null ? "not known yet" : r.ok ? "kept" : "missed") + '">' + m + '</span>' : '<button type="button" class="mk' + c + '" data-rule="' + r.id + '" aria-label="' + esc(r.label) + ': ' + (r.ok == null ? "not answered" : r.ok ? "kept" : "missed") + '"' + disabledAttr() + '>' + m + '</button>') + '<span class="t">' + esc(r.label) + '<small>' + esc(r.detail) + '</small></span></li>';
+  }).join("") + '</ul></div>';
+}
+function fmtLog(L, ex){
+  const kgs = [...new Set(L.map(x => num(x.kg)))], reps = L.map(x => num(x.reps)).join(" ");
+  const k = v => v == null || v === 0 ? "BW" : f1(v) + " kg";
+  return kgs.length === 1 ? k(kgs[0]) + " × " + reps + (ex.hold ? " s" : "") : L.map(x => k(num(x.kg)) + "×" + num(x.reps)).join(" · ");
+}
+function lastLine(ex, n){
+  const m = prevIn(ex, n); if (m) return "Round " + roundOf(m) + ": " + fmtLog(logOf(m, ex.id).filter(valid), ex);
+  if (ex.neck){ const p = anyNeckPrev(ex, n); return p ? p.label + ": " + fmtLog(p.L, ex) : ""; }
+  for (let q = n - 1; q >= 1; q--) if (logOf(q, ex.id).some(valid)) return "#" + q + ": " + fmtLog(logOf(q, ex.id).filter(valid), ex);
+  for (let q = 14; q >= 1; q--){ const s = state.sessions["s" + q], L = s && s.ex && s.ex[ex.id]; if (L && L.some(valid)) return "Block 2, #" + q + ": " + fmtLog(L.filter(valid), ex); }
+  const c = carry(), L = c && c.ex && c.ex[ex.id]; return L && L.some(valid) ? "Block 1: " + fmtLog(L.filter(valid), ex) : "";
+}
 function exCard(ex, n){
-  const cnt = setsFor(ex, n), id = sid(n);
-  const s = sess(n); const logs = (s && s.ex && s.ex[ex.id]) || [];
-  const prev = prevLog(ex, n), sg = suggestion(ex, prev, n);
-  const hold = ex.mode === "hold";
-  const unit = hold ? " s" : ex.unit2 ? " " + ex.unit2 : "";
-  let h = '<article class="ex" data-exid="' + ex.id + '">';
-  h += '<div class="ex-head"><span class="tag">' + esc(ex.tag) + '</span><h3>' + esc(ex.name) + '</h3>' + (ex.main ? '<span class="badge">Main lift</span>' : '') + (ex.isNew ? '<span class="badge soft">New</span>' : '') + '</div>';
-  const effort = ex.neck && !ex.test ? '<span class="chip">Easy · no strain</span>' : '<span class="chip">' + esc(rirFor(ex, n)) + '</span>';
-  const holdChip = ex.hold ? '<span class="chip">Hold ' + ex.hold + ' s each rep</span>' : '';
-  const range = ex.test && hold ? 'Max hold' : ex.test && ex.main ? '2 ramps + top set of 5' : cnt + ' × ' + ex.lo + '–' + ex.hi + unit + (ex.side ? ' / side' : '');
-  h += '<div class="rx"><span class="rx-main">' + range + '</span>' + holdChip + effort + '<button type="button" class="rest" data-rest="' + ex.rest + '" aria-label="Start ' + mmss(ex.rest) + ' rest timer">Rest ' + mmss(ex.rest) + '</button></div>';
-  if (ex.test && ex.main){
-    const m = matchE1(ex.id), t = targetE1(ex.id);
-    let txt = 'Work up to the heaviest clean set of 5 you can do with 1 rep left.';
-    if (m) txt += ' 5 × <b>' + f1(r25(m.e1 / F5)) + ' kg</b> equals ' + esc(m.src) + ' (' + f1(m.e1) + ' kg estimated max).';
-    if (t) txt += ' 5 × <b>' + f1(r25(t / F5)) + ' kg</b> hits the Block 2 target.';
-    txt += ' Ramp with 5 reps at about 70% and 3 at about 85% of the load you pick, then rest 3–5 min before the top set.';
-    h += '<p class="note4">' + txt + '</p>';
-  }
-  if (ex.test && hold){
-    let first = null; for (let m = 1; m < n; m++){ const b = bestHold(m); if (b != null){ first = {m:m, v:b}; break; } }
-    h += '<p class="note4">One set without the plate, held for as long as the tuck stays clean, so it compares directly with session 1. Healthy men typically reach 35–40 s.' + (first ? ' Your first logged hold was ' + f1(first.v) + ' s in session ' + first.m + '.' : '') + '</p>';
-  }
-  h += '<p class="cue">' + esc(ex.cue) + '</p>';
-  if (prev) h += '<div class="ref"><span class="last">' + esc(prev.label) + ': ' + esc(fmtSets(prev.sets, ex)) + '</span>' + (sg ? '<span class="sugg ' + sg.cls + '">' + esc(sg.text) + '</span>' : '') + '</div>';
-  else h += '<div class="ref"><span class="last">' + esc(hold ? 'First time: find your hold. Stop the moment the chin pokes forward.' : ex.neck ? 'First time: learn the position before adding load.' : startHint(ex) || 'First time: pick a load you could lift about 3 more times.') + '</span></div>';
-  h += '<div class="sets">';
-  for (let i = 0; i < cnt; i++){
-    const L = logs[i] || {};
-    const isTest = ex.test && i === cnt - 1, isRamp = ex.test && ex.main && i < cnt - 1;
-    const base = "in-" + id + "-" + ex.id + "-" + i;
-    const label = isTest ? "Test" : isRamp ? "Ramp" : "Set " + (i + 1);
-    h += '<div class="set' + (isTest ? ' test' : '') + '"><span class="sn">' + label + '</span>' +
-      (hold && !ex.loaded ? '' : '<label class="fld"><input id="' + base + '-kg" data-set data-ex="' + ex.id + '" data-i="' + i + '" data-f="kg" inputmode="' + (ex.signed ? "text" : "decimal") + '" autocomplete="off" placeholder="' + (ex.signed ? "±0" : ex.bw ? "+0" : "0") + '" aria-label="' + esc(ex.name) + ' ' + label + ' load in kg" value="' + esc(L.kg == null ? "" : L.kg) + '"' + disabledAttr() + '><span class="u">kg</span></label><span class="x">×</span>') +
-      '<label class="fld"><input id="' + base + '-reps" data-set data-ex="' + ex.id + '" data-i="' + i + '" data-f="reps" inputmode="numeric" autocomplete="off" placeholder="' + (isRamp ? (i === 0 ? "5" : "3") : ex.test && ex.main ? "5" : isTest ? "max" : ex.lo + "–" + ex.hi) + '" aria-label="' + esc(ex.name) + ' ' + label + ' ' + (hold ? "seconds" : ex.unit2 ? "metres" : "reps") + '" value="' + esc(L.reps == null ? "" : L.reps) + '"' + disabledAttr() + '><span class="u">' + (hold ? "s" : ex.unit2 || "reps") + '</span></label></div>';
+  const L = logOf(n, ex.id), sg = suggest(ex, n), ld = loadOf(ex, n), unit = ex.hold ? " s" : "", leg = isLeg(n) && !ex.neck;
+  const nm = ex.pd ? ex.name + ", on the pulldown" : ex.name, base = "in-" + n + "-" + ex.id;
+  let h = '<article class="ex" data-exid="' + ex.id + '"><div class="ex-head"><span class="tag">' + ex.tag + '</span><h3>' + esc(nm) + '</h3>' + (ex.main ? '<span class="badge">' + ex.sets + ' sets</span>' : '') + '</div>';
+  h += '<div class="rx"><span class="rx-main">' + ex.sets + ' × ' + (ex.lo === ex.hi ? ex.hi : ex.lo + '–' + ex.hi) + unit + (ex.side ? ' / side' : '') + '</span>' +
+    (leg ? '<span class="chip">' + ["3 in reserve","2 in reserve","1–2 in reserve"][roundOf(n) - 1] + '</span>' : '') +
+    (ex.tempo ? '<button type="button" class="tempo" data-pace="' + ex.id + '" aria-label="Start tempo pacer ' + ex.tempo + '">Tempo ' + ex.tempo + ' ▸</button>' : '') +
+    '<button type="button" class="rest" data-rest="' + ex.rest + '">Rest ' + mmss(ex.rest) + '</button></div><p class="cue">' + esc(ex.cue) + '</p>';
+  const last = lastLine(ex, n); if (last) h += '<div class="ref"><span class="last">' + esc(last) + '</span></div>';
+  h += '<div class="loadrow"><label class="lbl" for="' + base + '">' + (ex.ph ? 'Per hand' : 'Load') + '</label><span class="fld"><input id="' + base + '" class="' + (ld.sug ? 'sug' : '') + '" data-load="' + ex.id + '" inputmode="' + (ex.signed ? 'text' : 'decimal') + '" autocomplete="off" placeholder="' + (ex.signed ? 'BW' : '0') + '" value="' + esc(ld.kg == null ? "" : f1(ld.kg)) + '"' + disabledAttr() + '><span class="u">kg</span></span><span class="why ' + sg.cls + '">' + sg.html + '</span></div>';
+  h += '<div class="chips" role="group" aria-label="' + esc(ex.name) + ' sets">';
+  for (let i = 0; i < ex.sets; i++){
+    const x = L[i], ok = valid(x), miss = ok && num(x.reps) < ex.lo, sel = ui.edit && ui.edit.n === n && ui.edit.id === ex.id && ui.edit.i === i;
+    h += '<button type="button" class="sb' + (ok ? miss ? ' miss' : ' ok' : '') + (sel ? ' sel' : '') + '" data-tap="' + ex.id + '" data-i="' + i + '" aria-label="' + esc(ex.name) + ' set ' + (i + 1) + (ok ? ', ' + num(x.reps) + (ex.hold ? ' seconds' : ' reps') + ', edit' : ', log ' + ex.hi) + '"' + disabledAttr() + '><b>' + (ok ? num(x.reps) : ex.hi) + '</b><span>Set ' + (i + 1) + '</span></button>';
   }
   h += '</div>';
-  if (ex.main){ const b = bestE1(n, ex.id); h += '<div class="e1" data-e1="' + ex.id + '">' + (b ? 'Best set today ≈ ' + f1(b) + ' kg estimated 1-rep max' : 'Estimated 1-rep max appears once you log a set.') + '</div>'; }
+  if (ui.edit && ui.edit.n === n && ui.edit.id === ex.id && valid(L[ui.edit.i])){
+    const x = L[ui.edit.i];
+    h += '<div class="edit"><span>Set ' + (ui.edit.i + 1) + '</span><button type="button" class="step" data-step="-1" aria-label="One less">−</button><span class="val">' + num(x.reps) + unit + '</span><button type="button" class="step" data-step="1" aria-label="One more">+</button><span class="fld"><input id="' + base + '-setkg" data-setkg inputmode="' + (ex.signed ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Load for this set" value="' + esc(x.kg == null ? "" : f1(num(x.kg))) + '"><span class="u">kg</span></span><button type="button" class="lnk" data-clear>Clear set</button></div>';
+  }
+  if (!ex.neck && !ex.signed) h += '<details class="swap" data-key="find-' + ex.id + '"><summary>Load finder</summary><p class="help">Enter a recent hard set of this lift. The book\'s table turns it into a max and then into today\'s load.</p><div class="loadrow"><span class="fld"><input id="' + base + '-fk" data-find="kg" inputmode="decimal" autocomplete="off" aria-label="Weight of a recent hard set"><span class="u">kg</span></span><span class="fld"><input id="' + base + '-fr" data-find="reps" inputmode="numeric" autocomplete="off" aria-label="Reps of a recent hard set"><span class="u">reps</span></span><button type="button" class="btn" data-usefind="' + ex.id + '" disabled>Use –</button></div></details>';
   h += '<details class="swap" data-key="swap-' + ex.id + '"><summary>Swap options</summary><p>' + esc(ex.swap) + '</p></details>';
-  h += '</article>';
-  return h;
-}
-
-function renderOff(){
-  return '<section class="sess-head"><div><div class="eyebrow">Between sessions</div><h2>Off days</h2><p class="focus">Every other day is a rest day. Keep it active and easy.</p></div></section>' +
-  '<div class="cards">' +
-    '<div class="card"><div class="eyebrow">Once a week</div><h3>Swim</h3><div class="dose">30–40 min · easy</div><p>Conversational pace, freestyle mixed with backstroke. Backstroke opens the chest and balances all the pressing. Best placed the day after a lower session.</p></div>' +
-    '<div class="card"><div class="eyebrow">Optional · once a week</div><h3>Zone 2</h3><div class="dose">30–45 min · steady</div><p>Brisk incline walk or easy bike, still able to talk in full sentences. No hard intervals the day before Lower A or Lower B.</p></div>' +
-    '<div class="card"><div class="eyebrow">Every day</div><h3>Steps</h3><div class="dose">8,000–10,000</div><p>Still your biggest fat-loss lever outside the gym, and it barely touches recovery. Walk calls where you can.</p></div>' +
-    '<div class="card"><div class="eyebrow">Every day</div><h3>Desk reset</h3><div class="dose">10 chin tucks · every hour</div><p>Sit tall, nod the chin straight back, hold 3 s. Screen top at eye level; lift the phone to your eyes instead of dropping your head to it.</p></div>' +
-    '<div class="card"><div class="eyebrow">Every morning</div><h3>Weigh-in</h3><div class="dose">After the bathroom, before food</div><p>One number in Check-in. The page averages the week for you, so one salty dinner no longer looks like fat gain.</p></div>' +
-  '</div>' +
-  '<div class="panel"><h2>Fitting the rotation</h2><p class="help">Train on alternate days and always go in order: Lower A → Upper A → Lower B → Upper B, then repeat. Missed a day? Do the next session in the list when you\'re back; the block simply stretches. Two days in a row is fine now and then if it is a lower day followed by an upper day, never two lower days back to back.</p></div>';
+  return h + '</article>';
 }
 
 /* ---------- check-in ---------- */
-const CI_FIELDS = [
-  {f:"waist", label:"Waist at navel", unit:"cm", mode:"decimal"},
-  {f:"headgap", label:"Head-to-wall gap", unit:"cm", mode:"decimal"},
-  {f:"steps", label:"Avg daily steps", unit:"", mode:"numeric"},
-  {f:"protein", label:"Days protein hit", unit:"/7", mode:"numeric"},
-  {f:"sleep", label:"Avg sleep", unit:"h", mode:"decimal"}
+const CI = [
+  {f:"waist", label:"Waist at navel", unit:"cm", tr:1}, {f:"chest", label:"Chest", unit:"cm", tr:1}, {f:"arm", label:"Upper arm, flexed", unit:"cm", tr:1},
+  {f:"shoulder", label:"Around shoulders", unit:"cm", tr:1}, {f:"thigh", label:"Mid-thigh", unit:"cm", tr:1}, {f:"headgap", label:"Head-to-wall gap", unit:"cm", tr:1},
+  {f:"protein", label:"Days protein hit, last 7", unit:"/7"}, {f:"cardio", label:"Cardio sessions, last 7 days", unit:""}, {f:"sleep", label:"Average sleep", unit:"h"}
 ];
 function avgRange(a, b){
   let sum = 0, c = 0;
   Object.keys(state.weights).forEach(d => { if (d >= a && d <= b){ const v = num(state.weights[d] && state.weights[d].kg); if (v != null){ sum += v; c++; } } });
   return c ? {avg:sum / c, n:c} : {avg:null, n:0};
 }
-function weekWindow(k){
-  const st = startISO(); if (!st) return null;
-  return k === 0 ? [isoAdd(st, -7), st] : [isoAdd(st, 7 * (k - 1) + 1), isoAdd(st, 7 * k)];
+const ckLabel = k => k === 0 ? "Start" : "Block " + k;
+function ckEnd(k, P){ return k === 0 ? (startISO() || P[1]) : P[k * 9]; }
+function ckAvg(k, P){ const e = ckEnd(k, P); return avgRange(isoAdd(e, -6), e); }
+function verdicts(P){
+  const out = [], b = ckAvg(0, P).avg, c0 = state.checkins.g0 || {}; let k = 0;
+  for (let i = 6; i >= 1; i--) if (ckEnd(i, P) <= todayISO() && ckAvg(i, P).avg != null){ k = i; break; }
+  if (b == null) out.push({tone:"var(--muted)", text:"Weigh in on a few mornings before you start. That average is the baseline for the whole program."});
+  else if (!k) out.push({tone:"var(--muted)", text:"Baseline " + d1(b) + " kg. The first read comes at the end of block 1."});
+  else {
+    const wk = Math.max(1, daysBetween(ckEnd(0, P), ckEnd(k, P)) / 7), rate = (ckAvg(k, P).avg - b) / wk, ck = state.checkins["g" + k] || {};
+    const dw = num(ck.waist) != null && num(c0.waist) != null ? num(ck.waist) - num(c0.waist) : null, w = (rate >= 0 ? "+" : "") + f1(rate) + " kg a week" + (dw == null ? "" : ", waist " + (dw > 0 ? "+" : "") + d1(dw) + " cm");
+    if (dw != null && dw >= 2) out.push({tone:"var(--bad)", text:w + ". The waist is growing too fast: take off about 150 kcal a day."});
+    else if (rate > 0.4) out.push({tone:"var(--warn)", text:w + ". Faster than muscle can be built; some of it is fat. Take off about 150 kcal a day."});
+    else if (rate >= 0) out.push({tone:"var(--good)", text:w + ". Right where a muscle-building block should be."});
+    else out.push({tone:"var(--warn)", text:w + ". You are losing weight, and this much volume needs food. Add about 200 kcal a day."});
+  }
+  const agg = ruleStats(), worst = agg.filter(r => r.n >= 2).sort((a, b) => a.y / a.n - b.y / b.n)[0];
+  if (worst && worst.y / worst.n < 0.8) out.push({tone:"var(--warn)", text:"Weakest rule so far: " + worst.label.toLowerCase() + ", kept in " + worst.y + " of " + worst.n + " sessions."});
+  const c = [6,5,4,3,2,1,0].map(i => state.checkins["g" + i]).find(x => x && num(x.cardio) != null);
+  if (c && num(c.cardio) > 1) out.push({tone:"var(--warn)", text:num(c.cardio) + " cardio sessions in a week. The book wants cardio at a minimum during GVT; keep it to one easy swim."});
+  return out;
 }
-function weekAvg(k){ const w = weekWindow(k); return w ? avgRange(w[0], w[1]) : {avg:null, n:0}; }
-function ciLabel(k){ return k === 0 ? "Start" : "End wk " + k; }
-function verdict(){
-  const b = weekAvg(0);
-  if (b.avg == null) return {tone:"var(--muted)", text:"Weigh in on a few mornings around your start date. That average becomes the baseline every later week is read against."};
-  let k = 0; for (let i = 4; i >= 1; i--){ if (weekAvg(i).avg != null){ k = i; break; } }
-  if (!k) return {tone:"var(--muted)", text:"Baseline " + f1(b.avg) + " kg. The first weekly read comes at the end of week 1."};
-  const a = weekAvg(k).avg, rate = (a - b.avg) / k;
-  const c0 = state.checkins.w0 || {}, ck = state.checkins["w" + k] || {};
-  const dWaist = (num(ck.waist) != null && num(c0.waist) != null) ? num(ck.waist) - num(c0.waist) : null;
-  const wtxt = dWaist == null ? "" : ", waist " + (dWaist > 0 ? "+" : "") + f1(dWaist) + " cm";
-  if (rate < -0.6) return {tone:"var(--warn)", text:"Losing " + f1(-rate) + " kg a week" + wtxt + ". Faster than ideal for keeping muscle; eat about 150–200 kcal more a day."};
-  if (rate <= -0.2) return {tone:"var(--good)", text:"Losing " + f1(-rate) + " kg a week" + wtxt + ". On target; change nothing."};
-  if (dWaist != null && dWaist <= -1) return {tone:"var(--good)", text:"Waist " + f1(dWaist) + " cm while weight holds. Recomposition is working; keep going."};
-  if (k < 2) return {tone:"var(--muted)", text:"One week of data is mostly water and salt. Read the trend after week 2."};
-  if (rate > 0.15) return {tone:"var(--bad)", text:"Weight rising " + f1(rate) + " kg a week" + wtxt + ". Tighten portions to get back into a deficit."};
-  return {tone:"var(--bad)", text:"Weight flat after " + k + " weeks, the same pattern as Block 1. Cut another 150–200 kcal a day; keep steps where they are."};
-}
-function neckVerdict(){
-  const holds = []; for (let n = 1; n <= 14; n++){ const b = bestHold(n); if (b != null) holds.push({n:n, v:b}); }
-  const c0 = state.checkins.w0 || {};
-  let gap = null;
-  if (num(c0.headgap) != null){ for (let i = 4; i >= 1; i--){ const c = state.checkins["w" + i]; if (c && num(c.headgap) != null){ gap = num(c.headgap) - num(c0.headgap); break; } } }
-  const parts = [];
-  if (holds.length >= 2) parts.push("Chin-tuck hold " + f1(holds[0].v) + " s in session " + holds[0].n + " → " + f1(holds[holds.length - 1].v) + " s in session " + holds[holds.length - 1].n + ".");
-  let top = null; for (let n = 14; n >= 1; n--){ const t = holdTop(n); if (t && t.kg > 0){ top = {n:n, t:t}; break; } }
-  if (top) parts.push("Now holding " + f1(top.t.kg) + " kg for " + f1(top.t.s) + " s (session " + top.n + ").");
-  if (gap != null) parts.push("Head-to-wall gap " + (gap > 0 ? "+" : "") + f1(gap) + " cm since Start.");
-  if (!parts.length) return {tone:"var(--muted)", text:holds.length ? "Neck baseline: " + f1(holds[0].v) + " s chin-tuck hold. Progress shows here from your second session." : "Neck progress shows here once you log chin-tuck holds. Add a head-to-wall gap under Start for a second measure."};
-  const holdUp = (holds.length >= 2 && holds[holds.length - 1].v - holds[0].v >= 5) || !!top;
-  const tone = (gap != null && gap <= -0.5) || holdUp ? "var(--good)" : (gap != null && gap >= 0.5) ? "var(--warn)" : "var(--muted)";
-  return {tone:tone, text:parts.join(" ")};
+const RULE_LABELS = {load:"Same weight on every set", reps:"Every set and rep completed", rest:"Rest kept constant", gap:"Four to five days per body part", tempo:"Tempo followed", strict:"Strict reps only", clean:"No forced reps, negatives, drop sets", effort:"Effort saved for the last sets"};
+function ruleStats(){
+  const T = {}; Object.keys(RULE_LABELS).forEach(k => T[k] = {id:k, label:RULE_LABELS[k], y:0, n:0});
+  for (let n = 1; n <= TOTAL; n++){ const s = sess(n); if (s && s.done) score(n).forEach(r => { if (r.ok != null){ T[r.id].n++; if (r.ok) T[r.id].y++; } }); }
+  return Object.values(T);
 }
 function sparkline(){
-  const end = todayISO(), lim = isoAdd(end, -41);
+  const end = todayISO(), lim = isoAdd(end, -97);
   const pts = Object.keys(state.weights).filter(d => d >= lim && d <= end && num(state.weights[d] && state.weights[d].kg) != null).sort();
   if (pts.length < 2) return '<p class="help">A trend line appears after two weigh-ins.</p>';
-  const span = Math.max(7, daysBetween(pts[0], end)), start = isoAdd(end, -span);
-  const W = 320, H = 100, pl = 34, pr = 10, pt = 10, pb = 20;
-  const vals = pts.map(d => num(state.weights[d].kg));
-  let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+  const span = Math.max(7, daysBetween(pts[0], end)), start = isoAdd(end, -span), W = 320, H = 100, pl = 34, pr = 10, pt = 10, pb = 20;
+  const vals = pts.map(d => num(state.weights[d].kg)); let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
   if (hi - lo < 1){ const m = (hi + lo) / 2; lo = m - 0.5; hi = m + 0.5; }
-  const lab = [hi, lo]; const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
-  const xs = d => pl + (daysBetween(start, d) / span) * (W - pl - pr);
-  const ys = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
-  const avg = pts.map(d => [xs(d), ys(avgRange(isoAdd(d, -6), d).avg)]);
-  let svg = '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Morning weight, last 6 weeks, with 7-day average">';
-  lab.forEach(v => { const y = ys(v).toFixed(1); svg += '<line class="grid" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (pl - 4) + '" y="' + (+y + 3) + '" text-anchor="end">' + f1(v) + '</text>'; });
-  svg += '<path class="avg" d="M' + avg.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + '"/>';
-  pts.forEach(d => { svg += '<circle class="wdot" r="4" cx="' + xs(d).toFixed(1) + '" cy="' + ys(num(state.weights[d].kg)).toFixed(1) + '"><title>' + esc(fmtDay(d)) + ' · ' + f1(num(state.weights[d].kg)) + ' kg</title></circle>'; });
-  svg += '<text x="' + pl + '" y="' + (H - 4) + '">' + esc(fmtDate(start)) + '</text><text x="' + (W - pr) + '" y="' + (H - 4) + '" text-anchor="end">Today</text></svg>';
-  return svg + '<p class="help">Dots are single mornings; the line is the 7-day average. Read the line.</p>';
+  const lab = [hi, lo], pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+  const xs = d => pl + (daysBetween(start, d) / span) * (W - pl - pr), ys = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
+  let svg = '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Morning weight with 7-day average">';
+  lab.forEach(v => { const y = ys(v).toFixed(1); svg += '<line class="grid" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (pl - 4) + '" y="' + (+y + 3) + '" text-anchor="end">' + d1(v) + '</text>'; });
+  svg += '<path class="avg" d="M' + pts.map(d => xs(d).toFixed(1) + ' ' + ys(avgRange(isoAdd(d, -6), d).avg).toFixed(1)).join(' L') + '"/>';
+  pts.forEach(d => { svg += '<circle class="wdot" r="3.5" cx="' + xs(d).toFixed(1) + '" cy="' + ys(num(state.weights[d].kg)).toFixed(1) + '"><title>' + esc(fmtDay(d)) + ' · ' + d1(num(state.weights[d].kg)) + ' kg</title></circle>'; });
+  return svg + '<text x="' + pl + '" y="' + (H - 4) + '">' + esc(fmtDate(start)) + '</text><text x="' + (W - pr) + '" y="' + (H - 4) + '" text-anchor="end">Today</text></svg><p class="help">Dots are single mornings; the line is the 7-day average. Read the line.</p>';
+}
+function liftTable(){
+  const b = ui.block, B = BLOCKS[b - 1]; let h = "";
+  DAYS.forEach((d, di) => {
+    h += '<tr class="grp"><td colspan="4">' + esc(DAY[d].title) + '</td></tr>';
+    RX[d][b - 1].filter(e => d === "L" ? e.sets >= 3 && e.grp !== "Calves" : e.main).forEach(e => {
+      h += '<tr><td>' + esc(e.name) + '</td>' + [0,1,2].map(r => {
+        const n = (b - 1) * 9 + r * 3 + di + 1, L = logOf(n, e.id).slice(0, e.sets).filter(valid); if (!L.length) return '<td class="n">–</td>';
+        const k = L.map(x => num(x.kg)).filter(x => x != null);
+        return '<td class="n">' + (k.length ? f1(Math.max.apply(null, k)) + ' kg' : 'BW') + '<br><span class="small">' + Math.round(completion(e, n) * 100) + '%</span></td>';
+      }).join("") + '</tr>';
+    });
+  });
+  return '<div class="panel"><h2>Loads and completion</h2><div class="row" role="group" aria-label="Block">' + BLOCKS.map(x => '<button type="button" class="ciw" data-lb="' + x.b + '" aria-pressed="' + (x.b === b) + '">' + x.phase + ' ' + x.kind + '</button>').join("") + '</div><p class="help">Top load, and the share of target reps you completed, for ' + esc(B.dose) + '. 100% on every set earns the next increase.</p><div class="tbl"><table class="swaps"><thead><tr><th>Lift</th><th class="n">Round 1</th><th class="n">Round 2</th><th class="n">Round 3</th></tr></thead><tbody>' + h + '</tbody></table></div></div>';
+}
+function oldLog(){
+  let h = "", c = 0;
+  for (let m = 14; m >= 1; m--){
+    const s = state.sessions["s" + m]; if (!s || !s.ex || !Object.keys(s.ex).some(k => (s.ex[k] || []).some(valid))) continue; c++;
+    h += '<details class="warm old" data-key="old' + m + '"><summary>#' + m + ' · ' + esc(OLD_TYPES[s.type] || "Session") + ' · ' + esc(fmtDate(s.date)) + '</summary>' + Object.keys(s.ex).filter(k => (s.ex[k] || []).some(valid)).map(k => '<p>' + esc(OLD_NAMES[k] || (E[k] && E[k].name) || k) + '<br><span class="mono small">' + esc(fmtLog(s.ex[k].filter(valid), {hold:k === "neckhold"})) + '</span></p>').join("") + (s.note ? '<p>' + esc(s.note) + '</p>' : '') + '</details>';
+  }
+  const cy = carry();
+  if (cy && cy.e1) h += '<p class="help">Block 1 best estimated maxes: back squat ' + esc(cy.e1.squat) + ' kg, trap-bar deadlift ' + esc(cy.e1.tbdl) + ' kg, overhead press ' + esc(cy.e1.ohp) + ' kg.</p>';
+  return h ? '<div class="panel"><h2>Previous log</h2><p class="help">' + c + ' sessions from Block 2, kept as they were. They also set your starting loads here.</p>' + h + '</div>' : "";
 }
 function renderCheckin(){
-  const st = startISO() || "";
-  let h = '<div class="panel"><h2>Block start</h2><div class="row"><input type="date" id="startDate" class="date-in" data-start value="' + esc(st) + '"' + disabledAttr() + ' aria-label="Block 2 start date"></div>' +
-    '<p class="help">The day of session 1. Sessions are then planned every other day, and the Train tab tracks whether you are on schedule.</p></div>';
-
-  const wd = ui.wdate || todayISO(), wcur = state.weights[wd];
-  const t = todayISO(), a7 = avgRange(isoAdd(t, -6), t), p7 = avgRange(isoAdd(t, -13), isoAdd(t, -7));
-  const ch = (a7.avg != null && p7.avg != null) ? a7.avg - p7.avg : null;
-  h += '<div class="panel"><h2>Morning weight</h2><div class="form">' +
-    '<label for="wdate">Date<input type="date" id="wdate" class="date-in" data-wdate value="' + esc(wd) + '"' + disabledAttr() + '></label>' +
-    '<label for="wkg">Weight<span class="fld"><input id="wkg" data-wt inputmode="decimal" autocomplete="off" placeholder="0.0" value="' + esc(wcur && wcur.kg != null ? wcur.kg : "") + '"' + disabledAttr() + '><span class="u">kg</span></span></label></div>' +
-    '<div class="stats"><div class="stat"><b>' + (a7.avg != null ? f1(a7.avg) : "–") + '</b><span>7-day avg · ' + a7.n + ' entries</span></div>' +
-    '<div class="stat"><b>' + (p7.avg != null ? f1(p7.avg) : "–") + '</b><span>Week before</span></div>' +
-    '<div class="stat"><b class="' + (ch == null ? "" : ch < 0 ? "dn" : ch > 0 ? "upv" : "") + '">' + (ch == null ? "–" : (ch > 0 ? "+" : "") + f1(ch)) + '</b><span>Change, kg</span></div></div>' +
-    sparkline() + '</div>';
-
-  const k = ui.ciw, c = state.checkins["w" + k] || {}, wa = weekAvg(k);
-  h += '<div class="panel"><h2>Weekly check-in</h2><div class="row" role="group" aria-label="Check-in">';
-  for (let i = 0; i <= 4; i++) h += '<button type="button" class="ciw" data-ciw="' + i + '" aria-pressed="' + (i === k) + '">' + ciLabel(i) + '</button>';
-  h += '</div><div class="form"><label>Avg weight<span class="ro">' + (wa.avg != null ? f1(wa.avg) + ' kg' : '–') + '</span></label>';
-  CI_FIELDS.forEach(F => {
-    h += '<label for="ci-' + k + '-' + F.f + '">' + esc(F.label) + '<span class="fld"><input id="ci-' + k + '-' + F.f + '" data-ci="' + F.f + '" inputmode="' + F.mode + '" autocomplete="off" value="' + esc(c[F.f] == null ? "" : c[F.f]) + '"' + disabledAttr() + '><span class="u">' + esc(F.unit) + '</span></span></label>';
-  });
-  h += '</div><p class="help">Average weight comes from your morning weigh-ins for that week. Waist: tape at the navel, relaxed, after a normal breath out. Head-to-wall gap: stand naturally with heels, buttocks and shoulder blades on a wall, eyes level, and have someone measure from the wall to the back of your head; don\'t pull the head back for the test. Side photo at Start and End wk 4.' + (c.date ? ' Last edited ' + esc(fmtDate(c.date)) + '.' : '') + '</p>';
-  [verdict(), neckVerdict()].forEach(v => { h += '<div class="verdict" style="--tone:' + v.tone + '"><span class="dot"></span><span>' + esc(v.text) + '</span></div>'; });
-  h += '</div>';
-
-  const c0 = state.checkins.w0 || {}, b0 = weekAvg(0).avg, cy = carry();
-  const delta = x => x == null ? "–" : '<span class="' + (x < 0 ? "dn" : x > 0 ? "upv" : "") + '">' + (x > 0 ? "+" : "") + f1(x) + '</span>';
-  h += '<div class="panel"><h2>Body trend</h2><div class="tbl"><table><thead><tr><th>Check-in</th><th class="n">Weight</th><th class="n">Δ</th><th class="n">Waist</th><th class="n">Δ</th><th class="n">Head gap</th><th class="n">Δ</th><th class="n">Steps</th><th class="n">Protein</th><th class="n">Sleep</th></tr></thead><tbody>';
-  if (cy && Array.isArray(cy.weights) && cy.weights.length){
-    const ws = cy.weights.map(x => num(x.kg)).filter(v => v != null);
-    h += '<tr class="past"><td>Block 1</td><td class="n">' + f1(Math.min.apply(null, ws)) + '–' + f1(Math.max.apply(null, ws)) + '</td><td class="n">–</td><td class="n">' + (cy.waistLogged ? '' : 'not logged') + '</td><td class="n">–</td><td class="n">' + (cy.headgapLogged ? '' : 'not logged') + '</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>';
-  }
-  for (let i = 0; i <= 4; i++){
-    const r = state.checkins["w" + i] || {}, w = weekAvg(i).avg;
-    const dW = (i > 0 && w != null && b0 != null) ? w - b0 : null;
-    const dWa = (i > 0 && num(r.waist) != null && num(c0.waist) != null) ? num(r.waist) - num(c0.waist) : null;
-    const dH = (i > 0 && num(r.headgap) != null && num(c0.headgap) != null) ? num(r.headgap) - num(c0.headgap) : null;
-    h += '<tr><td>' + ciLabel(i) + '</td><td class="n">' + (w != null ? f1(w) : "–") + '</td><td class="n">' + delta(dW) + '</td><td class="n">' + (num(r.waist) != null ? f1(num(r.waist)) : "–") + '</td><td class="n">' + delta(dWa) + '</td><td class="n">' + (num(r.headgap) != null ? f1(num(r.headgap)) : "–") + '</td><td class="n">' + delta(dH) + '</td><td class="n">' + (num(r.steps) != null ? Math.round(num(r.steps)).toLocaleString("en-US") : "–") + '</td><td class="n">' + (num(r.protein) != null ? num(r.protein) + "/7" : "–") + '</td><td class="n">' + (num(r.sleep) != null ? f1(num(r.sleep)) + " h" : "–") + '</td></tr>';
-  }
-  h += '</tbody></table></div></div>';
-
-  const chgCell = (a, b, unit) => (a != null && b != null && a !== b) ? '<span class="' + (b > a ? "dn" : "upv") + '">' + (b > a ? "+" : "") + f1(b - a) + unit + '</span>' : "–";
-  h += '<div class="panel"><h2>Strength trend</h2><p class="help">Estimated 1-rep max (Epley formula, sets of 12 reps or fewer). You train new variants in sessions 1–12 and test the Block 1 lifts in sessions 13–14, so the before-and-after comparison stays like for like.</p>' +
-    '<div class="eyebrow">Training lifts · best per phase</div><div class="tbl"><table><thead><tr><th>Lift</th>';
-  PHASES.slice(0, 3).forEach(x => { h += '<th class="n"><span class="pdot" style="' + plateVar(x.plate) + '"></span>' + esc(x.name) + '</th>'; });
-  h += '<th class="n">Change</th></tr></thead><tbody>';
-  TRAIN_MAIN.forEach(m => {
-    const vals = PHASES.slice(0, 3).map(x => { let b = null; x.sessions.forEach(n => { const v = bestE1(n, m.id); if (v != null && (b == null || v > b)) b = v; }); return b; });
-    const first = vals.find(v => v != null), last = [...vals].reverse().find(v => v != null);
-    h += '<tr><td>' + esc(m.name) + '</td>' + vals.map(v => '<td class="n">' + (v != null ? f1(v) : "–") + '</td>').join("") + '<td class="n">' + chgCell(first, last, " kg") + '</td></tr>';
-  });
-  const hv = PHASES.map(x => { let b = null; x.sessions.forEach(n => { const v = bestHold(n); if (v != null && (b == null || v > b)) b = v; }); return b; });
-  const hf = hv.find(v => v != null);
-  const ht = PHASES.slice(0, 3).map(x => { let b = null; x.sessions.forEach(n => { const t = holdTop(n); if (t && (!b || t.kg > b.kg || (t.kg === b.kg && t.s > b.s))) b = t; }); return b; });
-  const t0 = ht.find(v => v), t1 = [...ht].reverse().find(v => v);
-  const tch = (t0 && t1 && t1 !== t0) ? (t1.kg > t0.kg ? '<span class="dn">+' + f1(t1.kg - t0.kg) + ' kg</span>' : chgCell(t0.s, t1.s, " s")) : "–";
-  h += '<tr><td>Chin-tuck hold</td>' + ht.map(v => '<td class="n">' + fmtHold(v) + '</td>').join("") + '<td class="n">' + tch + '</td></tr>';
-  h += '</tbody></table></div>';
-  h += '<div class="eyebrow">Test lifts · sessions 13–14</div><div class="tbl"><table><thead><tr><th>Lift</th><th class="n">Block 1</th><th class="n">Test</th><th class="n">Change</th><th class="n">Target</th></tr></thead><tbody>';
-  TEST_MAIN.forEach(m => {
-    const b1 = cy && cy.e1 ? num(cy.e1[m.id]) : null, tv = bestE1(m.s, m.id), tg = targetE1(m.id);
-    h += '<tr><td>' + esc(m.name) + '</td><td class="n">' + (b1 != null ? f1(b1) : "–") + '</td><td class="n">' + (tv != null ? f1(tv) : "–") + '</td><td class="n">' + chgCell(b1, tv, " kg") + '</td><td class="n">' + (tg != null ? f1(tg) : "after #4") + '</td></tr>';
-  });
-  const nt = bestHold(13);
-  h += '<tr><td>Chin-tuck hold, no plate</td><td class="n">–</td><td class="n">' + (nt != null ? f1(nt) + ' s' : "–") + '</td><td class="n">' + chgCell(hf, nt, " s") + '</td><td class="n">60 s</td></tr>';
-  h += '</tbody></table></div><p class="help">Targets: +10% on back squat and trap-bar deadlift and +5% on the standing press versus Block 1, slightly under a straight block because you test lifts you trained through variants. Bench, new in this block, aims for +8% over your first phase.</p></div>';
-  h += renderSync();
-  return h;
+  const P = planDates(), st = (state.meta.gvt && state.meta.gvt.start) || "", t = todayISO();
+  let h = '<div class="panel"><h2>Program start</h2><div class="row"><input type="date" id="startDate" class="date-in" data-start value="' + esc(st) + '"' + disabledAttr() + ' aria-label="Program start date"></div><p class="help">The day of session 1. Leave it empty and it is set by your first logged set. After that every date is planned from the last session you finished, so a missed day just moves the plan. Finish date now: ' + esc(fmtDay(P[TOTAL])) + '.</p></div>';
+  const wd = ui.wdate || t, wc = state.weights[wd], a7 = avgRange(isoAdd(t, -6), t), p7 = avgRange(isoAdd(t, -13), isoAdd(t, -7)), ch = a7.avg != null && p7.avg != null ? a7.avg - p7.avg : null;
+  h += '<div class="panel"><h2>Morning weight</h2><div class="form"><label for="wdate">Date<input type="date" id="wdate" class="date-in" data-wdate value="' + esc(wd) + '"' + disabledAttr() + '></label><label for="wkg">Weight<span class="fld"><input id="wkg" data-wt inputmode="decimal" autocomplete="off" placeholder="0.0" value="' + esc(wc && wc.kg != null ? wc.kg : "") + '"' + disabledAttr() + '><span class="u">kg</span></span></label></div><div class="stats"><div class="stat"><b>' + (a7.avg != null ? d1(a7.avg) : "–") + '</b><span>7-day average</span></div><div class="stat"><b>' + (p7.avg != null ? d1(p7.avg) : "–") + '</b><span>Week before</span></div><div class="stat"><b>' + (ch == null ? "–" : (ch > 0 ? "+" : "") + d1(ch)) + '</b><span>Change, kg</span></div></div>' + sparkline() + '</div>';
+  const k = ui.ck, c = state.checkins["g" + k] || {}, wa = ckAvg(k, P);
+  h += '<div class="panel"><h2>Body check-in</h2><div class="row" role="group" aria-label="Check-in">';
+  for (let i = 0; i <= 6; i++) h += '<button type="button" class="ciw" data-ck="' + i + '" aria-pressed="' + (i === k) + '">' + ckLabel(i) + '</button>';
+  h += '</div><p class="help">' + (k ? "At the end of block " + k + ", about " : "Before session 1, about ") + esc(fmtDay(ckEnd(k, P))) + '. Same time of day, relaxed, tape snug but not tight. Side and front photo at Start and after blocks 2, 4 and 6.</p><div class="form"><label>Average weight<span class="ro">' + (wa.avg != null ? d1(wa.avg) + ' kg' : '–') + '</span></label>' + CI.map(F => '<label for="ci-' + k + '-' + F.f + '">' + esc(F.label) + '<span class="fld"><input id="ci-' + k + '-' + F.f + '" data-ci="' + F.f + '" inputmode="decimal" autocomplete="off" value="' + esc(c[F.f] == null ? "" : c[F.f]) + '"' + disabledAttr() + '><span class="u">' + F.unit + '</span></span></label>').join("") + '</div>';
+  verdicts(P).forEach(v => { h += '<div class="verdict" style="--tone:' + v.tone + '"><span class="dot"></span><span>' + esc(v.text) + '</span></div>'; });
+  h += '</div><div class="panel"><h2>Body trend</h2><div class="tbl"><table><thead><tr><th>Measure</th>' + [0,1,2,3,4,5,6].map(i => '<th class="n">' + ckLabel(i) + '</th>').join("") + '<th class="n">Change</th></tr></thead><tbody>';
+  const tr = (label, vals) => { const v = vals.filter(x => x != null), d = v.length > 1 ? v[v.length - 1] - v[0] : null; return '<tr><td>' + esc(label) + '</td>' + vals.map(x => '<td class="n">' + (x == null ? "–" : d1(x)) + '</td>').join("") + '<td class="n">' + (d == null ? "–" : (d > 0 ? "+" : "") + d1(d)) + '</td></tr>'; };
+  const ks = [0,1,2,3,4,5,6];
+  h += tr("Weight, kg", ks.map(i => i && ckEnd(i, P) > t ? null : ckAvg(i, P).avg)) + CI.filter(F => F.tr).map(F => tr(F.label + ", cm", ks.map(i => num((state.checkins["g" + i] || {})[F.f])))).join("") + '</tbody></table></div></div>';
+  h += liftTable();
+  const rs = ruleStats();
+  h += '<div class="panel"><h2>Rules kept</h2>' + (rs.some(r => r.n) ? '<div class="tbl"><table><thead><tr><th>Rule</th><th class="n">Kept</th><th class="n">Rate</th></tr></thead><tbody>' + rs.map(r => '<tr><td>' + esc(r.label) + '</td><td class="n">' + r.y + '/' + r.n + '</td><td class="n">' + (r.n ? Math.round(r.y / r.n * 100) + '%' : '–') + '</td></tr>').join("") + '</tbody></table></div>' : '<p class="help">Fills in once you finish a session.</p>') + '</div>';
+  return h + oldLog() + renderSync();
 }
 
 /* ---------- guide ---------- */
 function volumeTable(){
-  const tot = {}; GROUP_ORDER.forEach(g => tot[g] = [0,0,0]);
-  [0,1,2].forEach(pi => PHASES[pi].sessions.forEach(n => exList(n).forEach(e => { tot[e.grp][pi] += setsFor(e, n); })));
-  let h = '<div class="tbl"><table><thead><tr><th>Muscle group</th>';
-  PHASES.slice(0, 3).forEach(x => { h += '<th class="n"><span class="pdot" style="' + plateVar(x.plate) + '"></span>' + esc(x.name) + '</th>'; });
-  h += '</tr></thead><tbody>';
-  GROUP_ORDER.forEach(g => { h += '<tr><td>' + esc(g) + '</td>' + tot[g].map(v => '<td class="n">' + v + '</td>').join("") + '</tr>'; });
-  h += '</tbody></table></div>';
-  const sum = gs => [0,1,2].map(i => gs.reduce((a, g) => a + tot[g][i], 0));
-  return {table:h, lower:sum(["Quads","Glutes & hamstrings","Calves"]), sh:sum(["Side delts","Front delts (pressing)","Rear delts"]), chest:sum(["Chest"]), pull:sum(["Back","Rear delts"])};
-}
-function topKg(L){ let k = null; (L || []).forEach(x => { const v = x && num(x.kg); if (v != null && (k == null || v > k)) k = v; }); return k; }
-function reviewSection(){
-  const cy = carry();
-  if (!cy) return '<section><div class="eyebrow">Block 1 review</div><h2>What Block 1 showed</h2><p class="small">Block 1 results haven\'t loaded. They appear here when this page is opened signed in.</p></section>';
-  const e1 = cy.e1 || {}, f = cy.e1First || {};
-  const row = (label, a, b) => '<tr><td>' + label + '</td><td class="n">' + (num(a) != null ? f1(num(a)) : "–") + '</td><td class="n">' + (num(b) != null ? f1(num(b)) : "–") + '</td><td class="n">' + (num(a) != null && num(b) != null ? '<span class="dn">+' + f1(num(b) - num(a)) + '</span>' : "–") + '</td></tr>';
-  const ws = (cy.weights || []).map(x => num(x.kg)).filter(v => v != null);
-  const wMid = ws.length ? f1(ws.reduce((a, v) => a + v, 0) / ws.length) : null;
-  return '<section><div class="eyebrow">Block 1 review</div><h2>What Block 1 showed</h2>' +
-    '<div class="tbl"><table><thead><tr><th>Estimated 1-rep max</th><th class="n">First</th><th class="n">Best</th><th class="n">Gain, kg</th></tr></thead><tbody>' +
-      row("Back squat", f.squat, e1.squat) + row("Trap-bar deadlift", f.tbdl, e1.tbdl) + row("Overhead press", f.ohp, e1.ohp) +
-    '</tbody></table></div>' +
-    '<ul>' +
-      '<li><strong>Consistency:</strong> ' + esc(cy.sessionsDone) + ' of ' + esc(cy.sessionsPlanned) + ' sessions logged' + (cy.missed ? '; the one missing was ' + esc(cy.missed) + ', so the deadlift never got its test.' : '.') + ' You were already training every other day, which is why Block 2 is built for it.</li>' +
-      '<li><strong>Strength:</strong> fast gains, and your lower-body loads are still light for your size. Block 2 trains a new variant of each main lift and pushes the loads.</li>' +
-      (wMid ? '<li><strong>Body weight:</strong> held near ' + wMid + ' kg, so Block 1 ran at maintenance, not the planned deficit. With no waist or head-gap numbers there is no read on the belly or the neck. Block 2 fixes the measurement first.</li>' : '') +
-    '</ul></section>';
-}
-function changesSection(){
-  const cy = carry(), ex = (cy && cy.ex) || {};
-  const row = topKg(ex.csrow), inc = topKg(ex.incline), lat = topKg(ex.latA);
-  const rowWhy = (row != null && inc != null) ? 'Your chest-supported row ended at ' + f1(row) + ' kg dumbbells against ' + f1(inc) + ' kg on the incline press. A weak upper back is part of the forward-head picture.' : 'Rows lagged presses in Block 1, and a weak upper back is part of the forward-head picture.';
-  const latWhy = lat != null ? 'Your standing dumbbell raise sat at ' + f1(lat) + ' kg for 20 reps. Seated, with a 10–15 range, forces a heavier dumbbell.' : 'Seated, with a 10–15 range, forces a heavier dumbbell.';
-  const rows = [
-    ["A new exercise in every slot", "Same movement patterns, new tools. The muscles get a fresh stimulus and the sessions stay interesting. The table below maps each one to what it replaces."],
-    ["Train variants, test the originals", "You train front squat, conventional deadlift and Z-press, then test back squat, trap-bar deadlift and standing press in sessions 13–14. The variants carry over well, and testing the Block 1 lifts keeps the before-and-after comparison honest."],
-    ["4-session rotation, every other day", "Each session is shorter (about 55 min instead of 65–70) and each muscle gets trained again after 4 days instead of 7."],
-    ["Bench press becomes a main lift", "Chest gets a strength benchmark, like squat, deadlift and overhead press."],
-    ["Rows get priority", rowWhy + " Seal rows come second on Upper B with up to 4 sets, pull-ups lead Upper A, and a wide-grip cable row is added."],
-    ["A different lateral raise every session", "Seated, side-lying, machine and Lu raise. " + latWhy],
-    ["Neck circuit gets load", "N1 is now a timed hold with a light plate on the forehead, since the Block 1 log recorded reps rather than hold time. N2 also gets a light plate and N3 becomes a W-to-Y raise."],
-    ["Postural lifts added", "The Z-press and front squat can't be done slouched, and the farmer carry trains walking tall under load. All three reinforce the neck work."],
-    ["Daily weigh-ins and a weekly waist", "The page averages the week, so noise drops out and fat loss can be told apart from muscle gain."]
-  ];
-  let swaps = '';
-  SWAPS.forEach(g => {
-    swaps += '<tr class="grp"><td colspan="2">' + esc(g[0]) + '</td></tr>';
-    g[1].forEach(r => { swaps += '<tr><td>' + esc(r[0]) + '</td><td' + (r[1] === "New slot" ? ' class="small"' : '') + '>' + esc(r[1]) + '</td></tr>'; });
-  });
-  return '<section><div class="eyebrow">Changes</div><h2>What changed and why</h2><div class="tbl"><table class="prose"><thead><tr><th>Change</th><th>Why</th></tr></thead><tbody>' +
-    rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join("") + '</tbody></table></div></section>' +
-    '<section><div class="eyebrow">Exercise swap</div><h2>Block 1 → Block 2</h2><div class="tbl"><table class="prose swaps"><thead><tr><th>Block 2</th><th>Replaces</th></tr></thead><tbody>' + swaps + '</tbody></table></div>' +
-    '<p class="small">Dropped: seated dumbbell shoulder press. The Z-press plus three chest presses already load the front delts.</p></section>';
+  let h = '<div class="tbl"><table><thead><tr><th>Sets per round</th>' + BLOCKS.map(x => '<th class="n"><span class="pdot" style="' + plateVar(x.plate) + '"></span>' + x.phase + ' ' + x.kind.slice(0, 3) + '</th>').join("") + '</tr></thead><tbody>';
+  GROUP_ORDER.forEach(g => { h += '<tr><td>' + esc(g) + '</td>' + BLOCKS.map(x => { let c = 0; DAYS.forEach(d => RX[d][x.b - 1].concat(NECK).forEach(e => { if (e.grp === g) c += e.sets; })); return '<td class="n">' + c + '</td>'; }).join("") + '</tr>'; });
+  return h + '</tbody></table></div>';
 }
 function renderGuide(){
-  const V = volumeTable();
-  let ph = '<div class="tbl"><table class="prose"><thead><tr><th>Phase</th><th>Effort</th><th>What changes</th></tr></thead><tbody>';
-  PHASES.forEach(x => { ph += '<tr><td><span class="pdot" style="' + plateVar(x.plate) + '"></span>' + esc(x.name) + ' · #' + x.sessions[0] + '–' + x.sessions[x.sessions.length - 1] + '</td><td class="mono">' + esc(x.eff) + '</td><td>' + esc(x.brief) + '</td></tr>'; });
-  ph += '</tbody></table></div>';
+  const T = (heads, rows, cls) => '<div class="tbl"><table class="' + (cls || "prose") + '"><thead><tr>' + heads.map(x => '<th>' + x + '</th>').join("") + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
+  const legs = BLOCKS.map(x => ["Phase " + x.phase + " " + x.kind.toLowerCase(), RX.L[x.b - 1].map(e => esc(e.name) + " " + e.sets + "×" + e.lo + "–" + e.hi).join(" · ")]);
   return '<div class="guide">' +
-  reviewSection() +
-  '<section><div class="eyebrow">How it works</div><h2>Four sessions on rotation</h2>' +
-    '<div class="rot"><span>Lower A</span><i>→</i><span>Upper A</span><i>→</i><span>Lower B</span><i>→</i><span>Upper B</span><i>→ repeat</i></div>' +
-    '<p>One session every other day, 14 sessions in 4 weeks: three rounds of the rotation, then two test sessions. Every exercise is new compared with Block 1. Legs are half of all sessions. Side delts get work every session. Chest trains on both upper days and is always matched by rows. Every session still opens with the neck circuit.</p>' +
-    ph +
-    '<p class="small">Phase colours follow competition plates: green 10 kg, yellow 15, blue 20, red 25. RIR means reps in reserve: how many more clean reps you could have done when you stopped.</p></section>' +
-  changesSection() +
-  '<section><div class="eyebrow">Allocation</div><h2>Where your sets go</h2>' +
-    '<p>Sets per round of four sessions (about 8 days). Lower body gets ' + V.lower[0] + '→' + V.lower[2] + ' sets per round, shoulders ' + V.sh[0] + '→' + V.sh[2] + ', chest ' + V.chest[0] + '→' + V.chest[2] + '. Back and rear delts get ' + V.pull[0] + '→' + V.pull[2] + ', so pulling always matches or beats chest pressing.</p>' +
-    V.table +
-    '<p class="small">Neck & posture sets are light, about a minute each. The other rows are hard sets.</p></section>' +
-  '<section><div class="eyebrow">Neck & posture</div><h2>From control to strength</h2>' +
-    '<p>Block 1 taught the positions. Block 2 loads them, because muscles that hold the head back all day need endurance and strength, not just the right movement.</p>' +
-    '<div class="tbl"><table class="prose"><thead><tr><th>Move</th><th>Block 2 change</th><th>Goal</th></tr></thead><tbody>' +
-      '<tr><td>N1 Weighted chin-tuck hold</td><td>30–60 s holds with a 1.25 kg plate on the forehead; +1.25 kg once every hold reaches 60 s</td><td>Deep neck flexor endurance and strength. The usual benchmark is 35–40 s without load; session 13 retests it without the plate.</td></tr>' +
-      '<tr><td>N2 Prone head lift</td><td>1.25–2.5 kg plate</td><td>Neck extensors strong enough to keep the head stacked over the shoulders.</td></tr>' +
-      '<tr><td>N3 W-to-Y raise</td><td>Starts in a W, finishes in a Y, 2 s hold</td><td>Mid and lower traps that hold the shoulder blades down and back.</td></tr>' +
-      '<tr><td>Z-press, front squat, farmer carry</td><td>New main and core lifts</td><td>The same stacked posture, held under real load.</td></tr>' +
-    '</tbody></table></div>' +
-    '<p>The desk still matters more than the gym: screen top at eye level, phone up to your eyes, 10 chin tucks every hour. Measure the head-to-wall gap at Start and End wk 4, with a side photo each time.</p>' +
-    '<p class="small">See a physiotherapist before adding load if you have numbness or tingling in the arms or hands, dizziness, headaches that keep worsening, or neck pain lasting more than a day after the circuit. Never load the neck to failure; stop each set with good form left.</p></section>' +
-  '<section><div class="eyebrow">Progression</div><h2>Double progression, then a test</h2>' +
-    '<p>Work inside the rep range. When every set reaches the top of the range, add load next time. Each card compares you with the last session that had that exercise, or with Block 1 if it is the first time, and says whether to add load, chase reps or hold.</p>' +
-    '<p>Sessions 13 and 14 go back to the Block 1 lifts (back squat, trap-bar deadlift, standing press) plus bench: two ramp sets, then the heaviest clean set of 5 you can do with 1 rep left. Each test card shows the load that matches your previous best and the load that hits the target. The test order is the same in every block, so the results compare like for like.</p></section>' +
-  '<section><div class="eyebrow">Rules</div><h2>When things go sideways</h2><ul>' +
-    '<li><strong>Slept under 6 hours or run-down:</strong> train anyway, but drop one set from every exercise and skip any test.</li>' +
-    '<li><strong>Sharp or joint pain, or pain that builds rep by rep:</strong> stop that exercise and use a swap. Normal muscle soreness is fine.</li>' +
-    '<li><strong>Missed a session:</strong> do the next one in the rotation when you are back. Never double up.</li>' +
-    '<li><strong>Two sets fall below the rep range:</strong> keep the load next time. If it happens twice in a row, drop the load 5–10%.</li>' +
-    '<li><strong>Weekly average dropping faster than 0.6 kg:</strong> eat 150–200 kcal more a day.</li>' +
-    '<li><strong>Weekly average flat for two weeks:</strong> cut another 150–200 kcal a day. Change one thing at a time.</li>' +
-  '</ul></section>' +
-  '<section><div class="eyebrow">Fat loss</div><h2>A real deficit this time</h2>' +
-    '<p>Block 1 held your weight steady, so whatever you ate then was roughly maintenance. That makes the target easy to set: eat about 300 kcal a day less than you did in Block 1. In practice that is half the rice or bread at dinner, or one fewer snack. Strength may climb a little slower in a deficit; that is expected.</p>' +
-    '<div class="tbl"><table class="prose"><thead><tr><th>Lever</th><th>Target</th><th>Why</th></tr></thead><tbody>' +
-      '<tr><td>Calories</td><td class="mono">Block 1 intake − 300</td><td>Block 1 was maintenance. The weekly average decides from here.</td></tr>' +
-      '<tr><td>Weight trend</td><td class="mono">−0.25 to −0.5 kg/wk</td><td>About 1–2 kg over the block, read from the 7-day average.</td></tr>' +
-      '<tr><td>Protein</td><td class="mono">~145 g/day</td><td>About 1.8 g per kg, more important in a deficit. 3–4 meals of 35–45 g.</td></tr>' +
-      '<tr><td>Waist</td><td class="mono">−1 to −2 cm</td><td>The number that tells fat loss apart from muscle gain.</td></tr>' +
-      '<tr><td>Steps</td><td class="mono">8–10k/day</td><td>Burns more over a week than the swim, with almost no recovery cost.</td></tr>' +
-      '<tr><td>Sleep</td><td class="mono">7+ h</td><td>Short sleep shifts the weight you lose toward muscle.</td></tr>' +
-    '</tbody></table></div></section>' +
-  '</div>';
+  '<section><h2>How the program runs</h2><div class="rot"><span>Arms & chest</span><i>→</i><span>Legs</span><i>→</i><span>Rest</span><i>→</i><span>Torso</span><i>→</i><span>Rest</span><i>→ repeat</i></div>' +
+  '<p>Five days make a round and three rounds make a block. Six blocks alternate volume (more reps) and strength (heavier loads), and the exercises change every block. That is 54 sessions in 90 days.</p>' +
+  T(["Block","Main lifts","Paired?"], BLOCKS.map(x => ['<span class="pdot" style="' + plateVar(x.plate) + '"></span>Phase ' + x.phase + ' ' + x.kind.toLowerCase(), x.dose, x.b < 5 ? "Yes, alternate two lifts" : "No, finish one lift first"])) + '</section>' +
+  '<section><h2>The rules and how they are tracked</h2>' + T(["Rule","Tracked by"], [
+    ["Start with a load you could lift 20 times, about 60% of your max.","Each card suggests it from your log, or use the load finder."],
+    ["Keep the same weight for every set.","Checked from your log."],
+    ["Add 2.5–5% only after every set and rep is complete.","The next session's load suggestion waits for it."],
+    ["Keep rest constant: 60 s straight sets, 90–120 s when paired.","The timer starts when you tap a set. The gaps are checked afterwards."],
+    ["Follow the tempo. 4010 is 4 s down, no pause, 1 s up, no pause.","Tempo button plays a paced count. You confirm at the end."],
+    ["Count only strict reps, and keep a detailed journal.","You confirm; the log is the journal."],
+    ["No forced reps, negatives or drop sets.","You confirm."],
+    ["Only the last three sets should be hard, and only the final one maximal.","You confirm."],
+    ["One big exercise per body part; small work is 3 sets.","Built into the plan."],
+    ["Train each body part every four to five days.","Dates are planned that way, and the gap is checked."],
+    ["Change exercises about every two weeks.","New exercises every 15-day block."],
+    ["Build up with Phase I before doing ten sets.","A readiness check opens Phase II."],
+    ["Corrective work goes at the end.","The neck circuit is always last."],
+    ["Keep cardio to a minimum.","Logged at each check-in, flagged above one session a week."],
+    ["Eat enough, mostly protein and vegetables. Don't cut calories hard.","Protein days at check-in; the weight trend tells you to eat more or less."],
+    ["Don't run GVT all year.","The plan ends after session 54."]
+  ]) + '</section>' +
+  '<section><h2>Leg day, our own design</h2><p>The book gives legs only squats and leg curls. This day covers every job the legs have: squat, hinge, one leg at a time, leg curl, inner or outer hip, and calves. That is 20 to 22 sets once per round, and none of them are ten-set marathons, because the presses and pulls already take that much recovery.</p>' + T(["Block","Exercises"], legs) +
+  '<p>Loads go up when every set reaches the top of its range. Leave 3 reps in reserve in round 1, 2 in round 2, and 1 or 2 in round 3.</p></section>' +
+  '<section><h2>Where this differs from the book</h2><ul><li><strong>Legs:</strong> replaced, as above.</li><li><strong>Chin-ups:</strong> set up on the pulldown. The book allows it, and ten sets of ten real chin-ups with no help is out of reach for almost everyone. Use real chin-ups when you can finish every set.</li><li><strong>Behind-the-neck press, Phase II:</strong> moved to the front. The original pushes the head forward, which works against the neck training.</li><li><strong>Neck circuit:</strong> added at the end, about 6 minutes.</li><li><strong>Loads for the six-rep blocks:</strong> the book only gives a figure for sets of ten. I use about 70% of max, the same margin applied to its table.</li></ul></section>' +
+  '<section><h2>Where the book contradicts itself</h2>' + T(["In the book","What I used"], [
+    ["Increase by 4–5% in one chapter, 2.5–5% in another.","2.5–5%, since small jumps suit light loads."],
+    ["Phase II is said to have shorter rest than Phase I, but the tables match.","The tables."],
+    ["Called a 12-week program; three rounds of five days per block adds up to 90 days.","90 days."],
+    ["No outside help on reps, yet a spotter may assist chin-ups.","No help. Lighter load on the pulldown."],
+    ["One row in Phase II has no set count.","3 sets, like the lift it is paired with."]
+  ]) + '</section>' +
+  '<section><h2>Is ten sets really better?</h2><p>Probably not by itself. Two small controlled trials (<a href="https://doi.org/10.1519/JSC.0000000000001747">2017</a>, <a href="https://doi.org/10.3390/sports6010007">2018</a>, found through PubMed) compared ten sets with five and found no advantage for ten. The book disputes the first because the workout was changed. The practical reading: Phase I already does most of the job, so if recovery slips in Phase II or III, cutting to five or six sets costs you little.</p></section>' +
+  '<section><h2>Where your sets go</h2>' + volumeTable() + '<p class="small">Pressing overhead also works the triceps, and pulling works the biceps, so arms get more than their own rows show.</p></section>' +
+  '<section><h2>Food</h2><p>Eat at maintenance or up to about 200 kcal above it. Aim for 0 to 0.3 kg a week, about 2 g of protein per kg of body weight, and 7 or more hours of sleep. This is a muscle block, not a fat-loss block: run the deficit after it, with more muscle to keep.</p></section>' +
+  '<section><h2>When things go sideways</h2><ul><li><strong>Sharp or joint pain:</strong> stop the exercise and use the swap. Muscle soreness is expected, especially in week 1.</li><li><strong>Run-down or under 6 hours of sleep:</strong> keep the load, cut the main lifts to five or six sets.</li><li><strong>Missed a day:</strong> do the next session in the list. Never double up.</li><li><strong>More than ten days off:</strong> repeat the last load rather than going up.</li><li><strong>Numb or tingling arms, dizziness or lasting neck pain:</strong> stop the neck work and see a physiotherapist.</li></ul></section></div>';
 }
 
 /* ---------- saving: this phone first ---------- */
-const STORE_KEY = "b2pwa:data";
+const SYNC_MODE = "pwa";
+const STORE_KEY = "b2pwa:data"; /* never rename: earlier logs live here */
 let syncTimer = null, pTimer = null;
 function setSync(kind, msg){
   const el = $("#sync"), eb = $("#errBanner"); clearTimeout(syncTimer);
@@ -943,8 +987,9 @@ function shareBackup(){
   LS.set("lastBackup", Date.now()); syncNote("Backup file downloaded.");
 }
 
+
 /* ---------- events ---------- */
-function pick(n){ ui.manual = true; ui.phase = phaseOf(n); ui.sel = n; }
+function pick(n){ ui.manual = true; ui.block = blockOf(n); ui.sel = n; ui.edit = null; }
 document.querySelector(".tabs").addEventListener("click", e => {
   const b = e.target.closest("[data-tab]"); if (!b) return;
   ui.tab = b.dataset.tab; LS.set("tab", ui.tab); renderAll(); window.scrollTo(0, 0);
@@ -954,89 +999,116 @@ view.addEventListener("toggle", e => {
   if (d.open) ui.open.add(d.dataset.key); else ui.open.delete(d.dataset.key);
   LS.set("open", [...ui.open]);
 }, true);
+const exOf = (n, id) => exList(n).find(e => e.id === id);
+function setLoad(n, id, kg){
+  const s = ensureSess(n); s.load[id] = kg;
+  (s.ex[id] || []).forEach(x => { if (valid(x) && x.kg == null) x.kg = kg; });
+  saveSess(n);
+}
+function nextLabel(n, ex){
+  const g = exList(n).filter(e => e.tag[0] === ex.tag[0]), max = Math.max.apply(null, g.map(e => e.sets));
+  for (let i = 0; i < max; i++) for (const e of g) if (i < e.sets && !valid(logOf(n, e.id)[i])) return e.tag + " · set " + (i + 1);
+  return "Next exercise";
+}
+function tapSet(n, ex, i){
+  const cur = logOf(n, ex.id)[i];
+  if (valid(cur)){ ui.edit = ui.edit && ui.edit.id === ex.id && ui.edit.i === i && ui.edit.n === n ? null : {n:n, id:ex.id, i:i}; renderAll(); return; }
+  const ld = loadOf(ex, n).kg, s = ensureSess(n), arr = s.ex[ex.id] || (s.ex[ex.id] = []);
+  while (arr.length <= i) arr.push({kg:null, reps:null});
+  arr[i] = {kg:ld == null ? null : ld, reps:ex.hi, t:Date.now()};
+  if (ld != null) s.load[ex.id] = ld;
+  if (!s.date) s.date = todayISO();
+  ui.edit = {n:n, id:ex.id, i:i}; saveSess(n); renderAll(); startTimer(ex.rest, nextLabel(n, ex));
+}
 view.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.phase){
-    ui.manual = true; ui.phase = +t.dataset.phase;
-    const ps = PHASES[ui.phase - 1].sessions; ui.sel = ps.find(n => { const s = sess(n); return !s || !s.done; }) || ps[0];
-    renderAll(); return;
+  const D = t.dataset, n = ui.sel;
+  if (D.block){ const b = +D.block; let p = (b - 1) * 9 + 1; for (let m = p; m < p + 9; m++){ const s = sess(m); if (!s || !s.done){ p = m; break; } } pick(p); renderAll(); return; }
+  if (D.sel){ pick(+D.sel); renderAll(); return; }
+  if (D.goto){ pick(+D.goto); renderAll(); return; }
+  if (D.gotab){ ui.tab = D.gotab; LS.set("tab", ui.tab); renderAll(); window.scrollTo(0, 0); return; }
+  if (D.lb){ ui.block = +D.lb; ui.sel = (ui.block - 1) * 9 + 1; ui.edit = null; ui.manual = true; renderAll(); return; }
+  if (D.ck != null){ ui.ck = +D.ck; LS.set("ck", ui.ck); renderAll(); return; }
+  if (D.rest){ startTimer(+D.rest, "Next set"); return; }
+  if (D.pace){ startPacer(exOf(n, D.pace)); return; }
+  if (D.tap){ tapSet(n, exOf(n, D.tap), +D.i); return; }
+  if (D.usefind){ setLoad(n, D.usefind, num(D.kg)); ui.open.delete("find-" + D.usefind); renderAll(); return; }
+  if (D.step && ui.edit){
+    const ex = exOf(n, ui.edit.id), x = logOf(n, ex.id)[ui.edit.i], by = ex.hold ? 5 : 1;
+    x.reps = Math.max(1, num(x.reps) + by * +D.step); saveSess(n); renderAll(); return;
   }
-  if (t.dataset.sel){ ui.manual = true; ui.sel = t.dataset.sel === "off" ? "off" : +t.dataset.sel; renderAll(); return; }
-  if (t.dataset.goto){ pick(+t.dataset.goto); renderAll(); window.scrollTo(0, 0); return; }
-  if (t.dataset.gotab){ ui.tab = t.dataset.gotab; LS.set("tab", ui.tab); renderAll(); window.scrollTo(0, 0); return; }
-  if (t.dataset.rest){ startTimer(+t.dataset.rest); return; }
-  if (t.dataset.ciw != null){ ui.ciw = +t.dataset.ciw; LS.set("ciw", ui.ciw); renderAll(); return; }
-  if (t.hasAttribute("data-done") && typeof ui.sel === "number"){
-    const n = ui.sel, s = ensureSess(n);
-    s.done = !s.done; if (s.done) s.date = todayISO();
-    queueSave("sessions/" + sid(n), () => state.sessions[sid(n)]);
-    renderAll(); return;
-  }
+  if (t.hasAttribute("data-clear") && ui.edit){ logOf(n, ui.edit.id)[ui.edit.i] = {kg:null, reps:null}; ui.edit = null; saveSess(n); renderAll(); return; }
+  if (D.rule){ const s = ensureSess(n), v = s.rules[D.rule]; s.rules[D.rule] = v == null ? true : v ? false : null; saveSess(n); renderAll(); return; }
+  if (t.hasAttribute("data-done")){ const s = ensureSess(n); s.done = !s.done; if (s.done && !s.date) s.date = todayISO(); ui.edit = null; saveSess(n); renderAll(); return; }
 });
 view.addEventListener("input", e => {
-  const t = e.target;
-  if (t.hasAttribute("data-set") && typeof ui.sel === "number"){
-    const n = ui.sel, s = ensureSess(n);
-    const exId = t.dataset.ex, i = +t.dataset.i;
-    const arr = s.ex[exId] || (s.ex[exId] = []);
-    while (arr.length <= i) arr.push({kg:null, reps:null});
-    const v = t.value.trim();
-    arr[i] = Object.assign({}, arr[i] || {}, {[t.dataset.f]: v === "" ? null : num(v)});
-    if (!s.date) s.date = todayISO();
-    queueSave("sessions/" + sid(n), () => state.sessions[sid(n)]);
-    const pr = $("#prog"); if (pr) pr.textContent = loggedSets(n) + "/" + plannedSets(n) + " sets";
-    const e1 = view.querySelector('[data-e1="' + exId + '"]');
-    if (e1){ const b = bestE1(n, exId); e1.textContent = b ? "Best set today ≈ " + f1(b) + " kg estimated 1-rep max" : "Estimated 1-rep max appears once you log a set."; }
-    return;
+  const t = e.target, n = ui.sel, v = t.value.trim();
+  if (t.dataset.load){ const s = ensureSess(n); s.load[t.dataset.load] = num(v); t.classList.remove("sug"); saveSess(n); return; }
+  if (t.hasAttribute("data-setkg") && ui.edit){ logOf(n, ui.edit.id)[ui.edit.i].kg = num(v); saveSess(n); return; }
+  if (t.dataset.find){
+    const box = t.closest("details"), b = box.querySelector("[data-usefind]"), ex = exOf(n, b.dataset.usefind);
+    const m = maxFrom(box.querySelector('[data-find="kg"]').value, num(box.querySelector('[data-find="reps"]').value));
+    const kg = m ? roundTo(m * (isLeg(n) ? pctAt(ex.hi + 3) : slotPct(ex, n)), ex.step) : null;
+    b.disabled = !(kg > 0) || status !== "ready"; b.textContent = kg > 0 ? "Use " + f1(kg) + " kg" : "Use –"; b.dataset.kg = kg > 0 ? kg : ""; return;
   }
-  if (t.hasAttribute("data-note") && typeof ui.sel === "number"){
-    const n = ui.sel, s = ensureSess(n); s.note = t.value;
-    queueSave("sessions/" + sid(n), () => state.sessions[sid(n)]); return;
-  }
-  if (t.dataset.ci){
-    const k = "w" + ui.ciw; const c = state.checkins[k] || (state.checkins[k] = {});
-    const v = t.value.trim(); c[t.dataset.ci] = v === "" ? null : num(v); c.date = todayISO();
-    queueSave("checkins/" + k, () => state.checkins[k]); return;
-  }
-  if (t.hasAttribute("data-wt")){
-    const d = ui.wdate || todayISO(); const v = t.value.trim();
-    state.weights[d] = {date:d, kg: v === "" ? null : num(v)};
-    queueSave("weights/" + d, () => state.weights[d]); return;
-  }
-  if (t.hasAttribute("data-start")){
-    state.meta.plan = {start: t.value || null};
-    queueSave("meta/plan", () => state.meta.plan);
-    setStatusLine(); return;
-  }
+  if (t.hasAttribute("data-note")){ ensureSess(n).note = t.value; saveSess(n); return; }
+  if (t.dataset.ci){ const k = "g" + ui.ck, c = state.checkins[k] || (state.checkins[k] = {}); c[t.dataset.ci] = v === "" ? null : num(v); c.date = todayISO(); queueSave("checkins/" + k, () => state.checkins[k]); return; }
+  if (t.hasAttribute("data-wt")){ const d = ui.wdate || todayISO(); state.weights[d] = {date:d, kg:v === "" ? null : num(v)}; queueSave("weights/" + d, () => state.weights[d]); return; }
+  if (t.hasAttribute("data-start")){ state.meta.gvt = {start:t.value || null}; queueSave("meta/gvt", () => state.meta.gvt); setStatusLine(); }
 });
 view.addEventListener("change", e => {
   const t = e.target; if (!t.dataset) return;
+  if (t.dataset.load){ setLoad(ui.sel, t.dataset.load, num(t.value)); pendingRender = true; return; }
+  if (t.hasAttribute("data-setkg")){ pendingRender = true; return; }
   if (t.hasAttribute("data-wdate")){ ui.wdate = t.value || todayISO(); renderAll(); return; }
-  if (t.dataset.ci != null || t.hasAttribute("data-wt") || t.hasAttribute("data-start")) scheduleRender();
+  /* render after focus has settled: a redraw here would remove the field being tapped next */
+  if (t.dataset.ci != null || t.hasAttribute("data-wt") || t.hasAttribute("data-start")) pendingRender = true;
 });
-document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender && !isEditing()) renderAll(); }, 0));
+/* wait out the tap that moved focus, so its button still exists when the click lands */
+document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender && !isEditing()) renderAll(); }, 350));
 
-/* ---------- rest timer ---------- */
-const timerEl = $("#timer"), tTime = $("#tTime"), tLabel = $("#tLabel");
-let tEnd = 0, tInt = null, wake = null, ac = null, beeped = false;
-function beep(){ try { if (!ac) return; [0, 0.25, 0.5].forEach(o => { const g = ac.createGain(), os = ac.createOscillator(); os.frequency.value = 880; os.connect(g); g.connect(ac.destination); const t0 = ac.currentTime + o; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18); os.start(t0); os.stop(t0 + 0.2); }); } catch(e){} }
-function startTimer(sec){
-  beeped = false; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.resume) ac.resume(); } catch(e){}
-  tEnd = Date.now() + sec * 1000; timerEl.hidden = false; tick();
-  clearInterval(tInt); tInt = setInterval(tick, 250);
+/* ---------- rest timer and tempo pacer ---------- */
+const timerEl = $("#timer"), tTime = $("#tTime"), tLabel = $("#tLabel"), tPlus = $("#tPlus");
+let tEnd = 0, tInt = null, wake = null, ac = null, beeped = false, tNext = "Next set", pace = null;
+function tone(freq, at, len, vol){ try { if (!ac) return; const g = ac.createGain(), o = ac.createOscillator(), t0 = ac.currentTime + at; o.frequency.value = freq; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len); o.start(t0); o.stop(t0 + len + 0.02); } catch(e){} }
+const beep = () => [0, 0.25, 0.5].forEach(o => tone(880, o, 0.18, 0.4));
+function openBar(){
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.resume) ac.resume(); } catch(e){}
+  timerEl.hidden = false; timerEl.classList.remove("go");
   try { if (navigator.wakeLock && !wake) navigator.wakeLock.request("screen").then(l => { wake = l; l.addEventListener("release", () => { wake = null; }); }).catch(() => {}); } catch(e){}
 }
-function tick(){
-  const left = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000));
-  tTime.textContent = mmss(left);
-  timerEl.classList.toggle("go", left === 0);
-  if (left === 0 && !beeped && !timerEl.hidden){ beeped = true; beep(); }
-  tLabel.textContent = left === 0 ? "Next set" : "Rest";
+function startTimer(sec, label){
+  pace = null; timerEl.classList.remove("pace"); tPlus.hidden = false; tNext = label || "Next set"; beeped = false; openBar();
+  tEnd = Date.now() + sec * 1000; tick(); clearInterval(tInt); tInt = setInterval(tick, 250);
 }
-$("#tPlus").addEventListener("click", () => { tEnd = Math.max(tEnd, Date.now()) + 15000; beeped = false; tick(); });
-$("#tStop").addEventListener("click", () => { clearInterval(tInt); timerEl.hidden = true; try { if (wake) wake.release(); } catch(e){} });
+function tick(){
+  if (pace) return paceTick();
+  const left = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000));
+  tTime.textContent = mmss(left); timerEl.classList.toggle("go", left === 0);
+  if (left === 0 && !beeped && !timerEl.hidden){ beeped = true; beep(); }
+  tLabel.textContent = left === 0 ? "Go: " + tNext : "Rest, then " + tNext;
+}
+function startPacer(ex){
+  const d = digits(ex.tempo), names = ["Lower","Pause","Lift","Hold"], order = ex.up ? [2,3,0,1] : [0,1,2,3], beats = [];
+  order.forEach(i => { for (let k = 0; k < d[i]; k++) beats.push({t:names[i], c:k + 1, first:k === 0}); });
+  openBar(); tPlus.hidden = true; timerEl.classList.add("pace");
+  pace = {beats:beats, reps:ex.hi, t0:Date.now() + 3000, last:null, tempo:ex.tempo}; paceTick(); clearInterval(tInt); tInt = setInterval(tick, 80);
+}
+function paceTick(){
+  const s = Math.floor((Date.now() - pace.t0) / 1000); if (s === pace.last) return; pace.last = s;
+  if (s < 0){ tLabel.textContent = "Get set"; tTime.textContent = String(-s); tone(440, 0, 0.08, 0.2); return; }
+  const n = pace.beats.length, rep = Math.floor(s / n);
+  if (rep >= pace.reps){ clearInterval(tInt); beep(); tLabel.textContent = pace.reps + " reps done"; tTime.textContent = "Tap your set"; return; }
+  const b = pace.beats[s % n]; tLabel.textContent = "Rep " + (rep + 1) + "/" + pace.reps; tTime.textContent = b.t + " " + b.c;
+  tone(b.first ? (b.t === "Lift" ? 990 : 660) : 440, 0, b.first ? 0.14 : 0.06, b.first ? 0.35 : 0.15);
+}
+tPlus.addEventListener("click", () => { tEnd = Math.max(tEnd, Date.now()) + 15000; beeped = false; tick(); });
+$("#tStop").addEventListener("click", () => { clearInterval(tInt); pace = null; timerEl.hidden = true; timerEl.classList.remove("pace"); try { if (wake) wake.release(); } catch(e){} });
 
-const SYNC_MODE = "pwa";
+function autoPick(){
+  if (autoPicked || ui.manual) return;
+  autoPicked = true; const nx = nextSession() || TOTAL; ui.block = blockOf(nx); ui.sel = nx;
+}
 /* ---------- backup & sync (shared by the iPhone app and the Claude page) ---------- */
 const COLS = ["sessions","checkins","weights","meta","carry"];
 const BK_APP = "lower-shoulders-b2";
@@ -1109,19 +1181,16 @@ view.addEventListener("change", e => {
 });
 
 /* ---------- start ---------- */
-function autoPick(){
-  if (autoPicked || ui.manual) return;
-  autoPicked = true;
-  const nx = nextSession(); if (nx){ ui.phase = phaseOf(nx); ui.sel = nx; } else { ui.phase = 4; ui.sel = 14; }
-}
+/* one untouched copy of the log as it was before the GVT program */
+try { const old = localStorage.getItem(STORE_KEY); if (old && !localStorage.getItem("b2pwa:before-gvt")) localStorage.setItem("b2pwa:before-gvt", old); } catch(e){}
 loadLocal();
 status = "ready";
 autoPick();
 renderAll();
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
 if ("serviceWorker" in navigator) addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+
 })();
+
 </script>
-
-
 </body></html>
